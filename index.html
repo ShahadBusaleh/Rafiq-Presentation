@@ -311,7 +311,7 @@ const STEPS=[
  {leg:2,place:'محطة المركز المالي',dir:90,clock:3,big:'وصلتي، انزلي',sub:'الباب على يمينك',hint:'انتبهي للفراغ بين القطار والرصيف، خطوة واسعة شوي',hap:'arrive'},
  {leg:3,place:'محطة المركز المالي',dir:null,big:'انتبهي: مصعد المخرج 1 معطل',sub:'عرفت قبل ما توصلين له · غيّرت طريقك',hap:'alert',agentAlert:true},
  {leg:3,place:'محطة المركز المالي',dir:90,clock:3,big:'مصعد المخرج 3 على يمينك',sub:'بعد 20 خطوة',hint:'امشي على المسار الحسي، وبتسمعين صوت المصعد قبل ما توصلين',hap:'alert',checkin:true},
- {leg:3,place:'المخرج 3',dir:0,clock:12,big:'امشي قدام 40 خطوة',sub:'الرصيف على يسارك · بلاط إرشادي تحتك',hap:null,ride:{big:'السيارة على يمينك',sub:'عند المخرج 3 · توصلك للدوام',dir:90,clock:3}},
+ {leg:3,place:'المخرج 3',dir:0,clock:12,big:'امشي قدام 40 خطوة',sub:'الرصيف على يسارك · مسار حسي تحتك',hap:null,ride:{big:'السيارة على يمينك',sub:'عند المخرج 3 · توصلك للدوام',dir:90,clock:3}},
  {leg:3,place:'الدوام',dir:0,clock:12,big:'وصلتي الدوام',sub:'المدخل الرئيسي قدامك',hap:'arrive',end:true},
 ];
 const step=()=>{const st=STEPS[S.step];return st.ride&&S.exitRide?{...st,...st.ride}:st};
