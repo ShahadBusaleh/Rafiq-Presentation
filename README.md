@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://amalalbaraiki.github.io/rafiq-agentx/"><b>جرّب النموذج</b></a> ·
+  <a href="https://shahadbusaleh.github.io/Rafiq-Presentation/"><b>جرّب النموذج</b></a> ·
   <a href="rafiq_demo_90s.mp4"><b>شاهد الديمو (90 ثانية)</b></a> ·
   <a href="RAFIQ_deck_lite%20%282%29.pptx"><b>العرض التقديمي</b></a>
 </p>
@@ -164,7 +164,7 @@ flowchart RL
 ## ▶️ جرّب رفيق
 النموذج كامل في ملف واحد: [`index.html`](index.html). ما يحتاج تثبيت ولا خادم.
 
-**أونلاين:** [https://amalalbaraiki.github.io/rafiq-agentx/](https://amalalbaraiki.github.io/rafiq-agentx/) من الجوال أو الكمبيوتر.
+**أونلاين:** [https://shahadbusaleh.github.io/Rafiq-Presentation/](https://shahadbusaleh.github.io/Rafiq-Presentation/) من الجوال أو الكمبيوتر.
 
 **محليًا:**
 ```bash
