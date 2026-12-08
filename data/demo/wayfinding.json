@@ -1,0 +1,15 @@
+{
+  "_meta": {
+    "dataset": "accessible_wayfinding_graph",
+    "status": "DEMO — بيانات توضيحية",
+    "why": "مخططات المباني سرية حسب لقاء الهيئة؛ فرفيق يحتاج بس رسم مبسّط (نقاط ووصلات) يوصف المسار للكفيف ومستخدم الكرسي، بدون مخطط هندسي",
+    "version": "0.1.0"
+  },
+  "edges": [
+    { "station_id": "STN-RABI", "from": "RABI-S", "to": "RABI-LS", "steps": 3, "turn": "right", "tactile": true, "step_free": true, "cue_ar": "امشي مع الجدار اللي على يمينك لين تحسين باب المصعد" },
+    { "station_id": "STN-RABI", "from": "RABI-LS", "to": "RABI-PLATFORM-DOOR4", "steps": 12, "turn": "straight", "tactile": true, "step_free": true, "cue_ar": "علامة بارزة تحت رجلك عند الباب 4" },
+    { "station_id": "STN-KAFD", "from": "KAFD-PLATFORM-DOOR4", "to": "KAFD-L1", "steps": 15, "turn": "left", "tactile": true, "step_free": true, "cue_ar": "المصعد على يسارك" },
+    { "station_id": "STN-KAFD", "from": "KAFD-PLATFORM-DOOR4", "to": "KAFD-L3", "steps": 20, "turn": "right", "tactile": true, "step_free": true, "cue_ar": "امشي على المسار الحسي، وبتسمعين صوت المصعد قبل ما توصلين" },
+    { "station_id": "STN-KAFD", "from": "KAFD-L3", "to": "KAFD-E3", "steps": 40, "turn": "straight", "tactile": true, "step_free": true, "cue_ar": "الرصيف على يسارك · مسار حسي تحتك" }
+  ]
+}

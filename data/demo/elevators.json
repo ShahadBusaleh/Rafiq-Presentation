@@ -1,0 +1,26 @@
+{
+  "_meta": {
+    "dataset": "vertical_transport",
+    "status": "DEMO — بيانات توضيحية، مو بيانات الهيئة",
+    "notes": [
+      "حسب لقاء الهيئة: كل المصاعد مهيأة للكراسي المتحركة، والصغير يشيل تقريبًا 8 أشخاص",
+      "status_source: rcrc_ops (تشغيل الهيئة) > staff (موظف المحطة) > rider (بلاغ راكب، له مدة صلاحية)"
+    ],
+    "version": "0.1.0",
+    "updated_at": "2026-12-08"
+  },
+  "assets": [
+    { "id": "KAFD-L1", "station_id": "STN-KAFD", "kind": "elevator", "serves": ["street", "concourse"], "location_ar": "المخرج 1", "capacity_persons": 8, "wheelchair_ok": true, "braille_buttons": true, "audio": true,
+      "status": { "state": "out_of_service", "source": "staff", "confidence": 0.9, "reported_at": "2026-12-08T07:20:00+03:00", "expires_at": "2026-12-08T11:20:00+03:00" } },
+    { "id": "KAFD-L2", "station_id": "STN-KAFD", "kind": "elevator", "serves": ["street", "concourse"], "location_ar": "المدخل 2", "capacity_persons": 13, "wheelchair_ok": true, "braille_buttons": true, "audio": true,
+      "status": { "state": "in_service", "source": "rcrc_ops", "confidence": 1.0, "reported_at": "2026-12-08T07:00:00+03:00", "expires_at": null } },
+    { "id": "KAFD-L3", "station_id": "STN-KAFD", "kind": "elevator", "serves": ["concourse", "platform", "street"], "location_ar": "المخرج 3", "capacity_persons": 13, "wheelchair_ok": true, "braille_buttons": true, "audio": true,
+      "status": { "state": "in_service", "source": "rcrc_ops", "confidence": 1.0, "reported_at": "2026-12-08T07:00:00+03:00", "expires_at": null } },
+    { "id": "KAFD-X1", "station_id": "STN-KAFD", "kind": "escalator", "serves": ["concourse", "platform"], "location_ar": "وسط البهو", "capacity_persons": null, "wheelchair_ok": false, "braille_buttons": false, "audio": false,
+      "status": { "state": "in_service", "source": "rcrc_ops", "confidence": 1.0, "reported_at": "2026-12-08T07:00:00+03:00", "expires_at": null } },
+    { "id": "RABI-LN", "station_id": "STN-RABI", "kind": "elevator", "serves": ["street", "platform"], "location_ar": "المدخل الشمالي", "capacity_persons": 8, "wheelchair_ok": true, "braille_buttons": true, "audio": true,
+      "status": { "state": "out_of_service", "source": "rider", "confidence": 0.6, "reported_at": "2026-12-08T06:45:00+03:00", "expires_at": "2026-12-08T08:45:00+03:00", "confirmed_by_staff": true } },
+    { "id": "RABI-LS", "station_id": "STN-RABI", "kind": "elevator", "serves": ["street", "platform"], "location_ar": "المدخل الجنوبي", "capacity_persons": 8, "wheelchair_ok": true, "braille_buttons": true, "audio": true,
+      "status": { "state": "in_service", "source": "rcrc_ops", "confidence": 1.0, "reported_at": "2026-12-08T07:00:00+03:00", "expires_at": null } }
+  ]
+}

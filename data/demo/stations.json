@@ -1,0 +1,56 @@
+{
+  "_meta": {
+    "dataset": "stations",
+    "status": "DEMO — بيانات توضيحية، مو بيانات الهيئة",
+    "replaced_by": "بيانات محطتي إثبات المفهوم من الهيئة الملكية + الزيارة الميدانية",
+    "version": "0.1.0",
+    "updated_at": "2026-12-08"
+  },
+  "stations": [
+    {
+      "id": "STN-KAFD",
+      "name_ar": "المركز المالي",
+      "name_en": "KAFD",
+      "type": "iconic",
+      "lines": ["yellow"],
+      "headway_min": { "peak": 4, "off_peak": 8 },
+      "entrances": [
+        { "id": "KAFD-E1", "name_ar": "المخرج 1", "step_free": true, "elevator_ids": ["KAFD-L1"] },
+        { "id": "KAFD-E2", "name_ar": "المدخل 2", "step_free": true, "elevator_ids": ["KAFD-L2"] },
+        { "id": "KAFD-E3", "name_ar": "المخرج 3", "step_free": true, "elevator_ids": ["KAFD-L3"] }
+      ],
+      "accessibility": {
+        "tactile_paths": true,
+        "braille_signage": true,
+        "audio_announcements": true,
+        "visual_displays": true,
+        "wide_fare_gates": true,
+        "priority_seating_car_door": 4,
+        "staffed": true
+      },
+      "staff_meeting_points": ["KAFD-L3", "KAFD-E2"]
+    },
+    {
+      "id": "STN-RABI",
+      "name_ar": "الربيع",
+      "name_en": "Al Rabi",
+      "type": "regular",
+      "lines": ["yellow"],
+      "headway_min": { "peak": 4, "off_peak": 8 },
+      "entrances": [
+        { "id": "RABI-N", "name_ar": "المدخل الشمالي", "step_free": true, "elevator_ids": ["RABI-LN"] },
+        { "id": "RABI-S", "name_ar": "المدخل الجنوبي", "step_free": true, "elevator_ids": ["RABI-LS"] }
+      ],
+      "accessibility": {
+        "tactile_paths": true,
+        "braille_signage": true,
+        "audio_announcements": true,
+        "visual_displays": true,
+        "wide_fare_gates": true,
+        "priority_seating_car_door": 4,
+        "staffed": true
+      },
+      "staff_meeting_points": ["RABI-LS"]
+    }
+  ]
+}

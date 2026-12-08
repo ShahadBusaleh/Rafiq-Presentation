@@ -1,0 +1,14 @@
+{
+  "_meta": {
+    "dataset": "assistance_services",
+    "status": "DEMO — بيانات توضيحية",
+    "escalation_order": ["replan", "station_staff", "customer_service", "on_demand_bus"],
+    "version": "0.1.0"
+  },
+  "services": [
+    { "id": "replan", "name_ar": "رفيق يغيّر الطريق", "channel": "in_app", "external": false },
+    { "id": "station_staff", "name_ar": "موظف المحطة", "channel": "staff_app", "external": true, "shares": ["assistance_type", "meeting_point", "temp_request_no"], "never_shares": ["name", "national_id", "phone"] },
+    { "id": "customer_service", "name_ar": "خدمة العملاء", "channel": "phone", "number": "19933", "external": true },
+    { "id": "on_demand_bus", "name_ar": "حافلة تحت الطلب عبر درب", "channel": "darb_deeplink", "external": true, "supports_companion": true }
+  ]
+}
