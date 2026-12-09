@@ -41,7 +41,7 @@ flowchart RL
 |---|---|---|---|
 | `NetworkProvider` | `getStations()` · `getHeadway(line, time)` · `getNextArrivals(station)` | `stations.json` | البيانات المفتوحة + درب (GTFS / GTFS-Realtime إن توفر) |
 | `AssetStatusProvider` | `getAssets(station)` · `getStatus(assetId)` · `subscribe(station)` | `elevators.json` | نظام التشغيل والصيانة للمصاعد والسلالم |
-| `WayfindingProvider` | `route(from, to, profile)` | `wayfinding.json` | رسم مبسّط نبنيه من الزيارة الميدانية (بدون مخطط هندسي) |
+| `WayfindingProvider` | `route(from, to, profile)` | `network.json` | رسم مبسّط نبنيه من الزيارة الميدانية (بدون مخطط هندسي) |
 | `AssistanceProvider` | `requestStaff(point, type)` · `escalate()` · `bookOnDemand()` | `services.json` + محاكاة | قناة موظفي المحطة · 19933 · رابط عميق لدرب |
 
 **حالة المصعد من ثلاث مصادر بأولوية وثقة:**
@@ -109,7 +109,7 @@ flowchart RL
 |---|---|
 | [`data/demo/stations.json`](../data/demo/stations.json) | المحطتين (أيقونية وعادية)، المداخل، مرافق الإتاحة، فترات التقطّر |
 | [`data/demo/elevators.json`](../data/demo/elevators.json) | المصاعد والسلالم مع الحالة والمصدر والثقة ومدة الصلاحية |
-| [`data/demo/wayfinding.json`](../data/demo/wayfinding.json) | رسم الإرشاد المبسّط: خطوات، اتجاه، مسار حسي، وصف صوتي |
+| [`data/demo/network.json`](../data/demo/network.json) | شبكة الرحلة المبسّطة: داخل المحطة وبين المحطات والحافلة، بالخطوات والمسار الحسي والوصف الصوتي |
 | [`data/demo/services.json`](../data/demo/services.json) | سلّم المساعدة وايش يشارك كل طرف |
 
 كل ملف فيه `_meta.status = DEMO`، وشكله هو نفس الشكل اللي نبي نستلم فيه بيانات الهيئة، عشان التبديل يكون استبدال ملف أو محوّل بس.

@@ -1,0 +1,290 @@
+{
+  "_meta": {
+    "dataset": "accessible_network",
+    "status": "DEMO — بيانات توضيحية، مو بيانات الهيئة",
+    "why": "رسم مبسّط (نقاط ووصلات) للرحلة كاملة: داخل المحطة وبين المحطات والحافلة. مخططات المباني سرية، فرفيق ما يحتاجها؛ يكفيه هذا الرسم ومعه حالة المصاعد",
+    "replaced_by": "الزيارة الميدانية وقائمة المسح (docs/KAFD_DATA_COLLECTION.md) + جداول درب",
+    "edge_fields": "mode: walk|elevator|stairs|escalator|train|bus|on_demand · min: دقائق · step_free: بدون درج · tactile: مسار حسي · asset_id: يربط الوصلة بمصعد أو سلم في elevators.json · requires: stop_normal|stop_moved (حالة موقف الحافلة) · service: خدمة خارجية من services.json · cue_blind_ar: وصف للكفيف بالخطوات واللمس (بصيغة المؤنث لشخصية الديمو)",
+    "version": "0.2.0",
+    "updated_at": "2026-12-09"
+  },
+  "trip": {
+    "origin": "ORIGIN",
+    "destination": "DEST",
+    "depart": "07:30"
+  },
+  "nodes": [
+    {
+      "id": "ORIGIN",
+      "name_ar": "قرب محطة الربيع",
+      "station_id": null
+    },
+    {
+      "id": "RABI-N",
+      "name_ar": "الربيع · المدخل الشمالي",
+      "station_id": "STN-RABI"
+    },
+    {
+      "id": "RABI-S",
+      "name_ar": "الربيع · المدخل الجنوبي",
+      "station_id": "STN-RABI"
+    },
+    {
+      "id": "RABI-P",
+      "name_ar": "الربيع · الرصيف، الباب 4",
+      "station_id": "STN-RABI"
+    },
+    {
+      "id": "KAFD-P",
+      "name_ar": "المركز المالي · الرصيف",
+      "station_id": "STN-KAFD"
+    },
+    {
+      "id": "KAFD-E1",
+      "name_ar": "المركز المالي · المخرج 1",
+      "station_id": "STN-KAFD"
+    },
+    {
+      "id": "KAFD-E2",
+      "name_ar": "المركز المالي · المدخل 2",
+      "station_id": "STN-KAFD"
+    },
+    {
+      "id": "KAFD-E3",
+      "name_ar": "المركز المالي · المخرج 3",
+      "station_id": "STN-KAFD"
+    },
+    {
+      "id": "BUS-A",
+      "name_ar": "موقف الحافلة عند المخرج 1",
+      "station_id": null
+    },
+    {
+      "id": "BUS-T",
+      "name_ar": "موقف الحافلة المؤقت",
+      "station_id": null
+    },
+    {
+      "id": "DEST",
+      "name_ar": "الوجهة: مقر العمل",
+      "station_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e01",
+      "from": "ORIGIN",
+      "to": "RABI-N",
+      "mode": "walk",
+      "min": 2,
+      "step_free": true,
+      "tactile": true,
+      "cue_ar": "امش للمدخل الشمالي لمحطة الربيع",
+      "cue_blind_ar": "امشي مع المسار الحسي 60 خطوة، المدخل الشمالي قدامك"
+    },
+    {
+      "id": "e02",
+      "from": "ORIGIN",
+      "to": "RABI-S",
+      "mode": "walk",
+      "min": 4,
+      "step_free": true,
+      "tactile": true,
+      "cue_ar": "امش للمدخل الجنوبي لمحطة الربيع",
+      "cue_blind_ar": "امشي مع المسار الحسي 120 خطوة، المدخل الجنوبي قدامك"
+    },
+    {
+      "id": "e03",
+      "from": "RABI-N",
+      "to": "RABI-P",
+      "mode": "elevator",
+      "asset_id": "RABI-LN",
+      "min": 2,
+      "step_free": true,
+      "tactile": true,
+      "cue_ar": "خذ مصعد المدخل الشمالي للرصيف",
+      "cue_blind_ar": "المصعد على يمينك بعد 3 خطوات، الزر على يسار الباب فيه برايل"
+    },
+    {
+      "id": "e04",
+      "from": "RABI-N",
+      "to": "RABI-P",
+      "mode": "stairs",
+      "min": 2,
+      "step_free": false,
+      "tactile": true,
+      "cue_ar": "انزل الدرج للرصيف",
+      "cue_blind_ar": "الدرج قدامك، 24 درجة والدرابزين على يمينك"
+    },
+    {
+      "id": "e05",
+      "from": "RABI-S",
+      "to": "RABI-P",
+      "mode": "elevator",
+      "asset_id": "RABI-LS",
+      "min": 3,
+      "step_free": true,
+      "tactile": true,
+      "cue_ar": "خذ مصعد المدخل الجنوبي للرصيف",
+      "cue_blind_ar": "امشي مع الجدار اللي على يمينك لين تحسين باب المصعد"
+    },
+    {
+      "id": "e06",
+      "from": "RABI-P",
+      "to": "KAFD-P",
+      "mode": "train",
+      "line": "المسار الأصفر",
+      "min": 9,
+      "step_free": true,
+      "tactile": true,
+      "cue_ar": "اركب القطار من الباب 4، المكان المخصص للكرسي على يمينك. انزل في المركز المالي",
+      "cue_blind_ar": "قفي عند العلامة البارزة للباب 4. بننبهك قبل محطتك بمحطة"
+    },
+    {
+      "id": "e07",
+      "from": "KAFD-P",
+      "to": "KAFD-E1",
+      "mode": "elevator",
+      "asset_id": "KAFD-L1",
+      "min": 3,
+      "step_free": true,
+      "tactile": true,
+      "cue_ar": "مصعد المخرج 1 على يسارك بعد النزول",
+      "cue_blind_ar": "المصعد على يسارك بعد 15 خطوة على المسار الحسي"
+    },
+    {
+      "id": "e08",
+      "from": "KAFD-P",
+      "to": "KAFD-E1",
+      "mode": "escalator",
+      "asset_id": "KAFD-X1",
+      "min": 3,
+      "step_free": false,
+      "tactile": false,
+      "cue_ar": "السلم المتحرك وسط البهو للمخرج 1",
+      "cue_blind_ar": "السلم المتحرك قدامك، امسكي الدرابزين قبل ما تخطين"
+    },
+    {
+      "id": "e09",
+      "from": "KAFD-P",
+      "to": "KAFD-E3",
+      "mode": "elevator",
+      "asset_id": "KAFD-L3",
+      "min": 5,
+      "step_free": true,
+      "tactile": true,
+      "cue_ar": "مصعد المخرج 3 على يمينك بعد 20 خطوة",
+      "cue_blind_ar": "امشي على المسار الحسي 20 خطوة، بتسمعين صوت المصعد قبل ما توصلين"
+    },
+    {
+      "id": "e10",
+      "from": "KAFD-P",
+      "to": "KAFD-E2",
+      "mode": "elevator",
+      "asset_id": "KAFD-L2",
+      "min": 6,
+      "step_free": true,
+      "tactile": true,
+      "cue_ar": "مصعد المدخل 2 آخر الرصيف",
+      "cue_blind_ar": "امشي على المسار الحسي لآخر الرصيف، المصعد قدامك"
+    },
+    {
+      "id": "e11",
+      "from": "KAFD-E1",
+      "to": "BUS-A",
+      "mode": "walk",
+      "min": 1,
+      "step_free": true,
+      "tactile": true,
+      "requires": "stop_normal",
+      "cue_ar": "الموقف قدام المخرج 1 مباشرة",
+      "cue_blind_ar": "10 خطوات قدام، الموقف على يمينك"
+    },
+    {
+      "id": "e12",
+      "from": "KAFD-E3",
+      "to": "BUS-A",
+      "mode": "walk",
+      "min": 3,
+      "step_free": true,
+      "tactile": true,
+      "requires": "stop_normal",
+      "cue_ar": "امش مع الرصيف لموقف المخرج 1، كله منحدرات",
+      "cue_blind_ar": "امشي 40 خطوة، الرصيف على يسارك ومسار حسي تحتك"
+    },
+    {
+      "id": "e13",
+      "from": "KAFD-E2",
+      "to": "BUS-A",
+      "mode": "walk",
+      "min": 4,
+      "step_free": true,
+      "tactile": false,
+      "requires": "stop_normal",
+      "cue_ar": "امش لموقف المخرج 1 عبر الساحة",
+      "cue_blind_ar": "امشي 60 خطوة عبر الساحة، الموقف على يمينك"
+    },
+    {
+      "id": "e14",
+      "from": "BUS-A",
+      "to": "DEST",
+      "mode": "bus",
+      "line": "حافلة 7 (توضيحية)",
+      "min": 12,
+      "step_free": true,
+      "tactile": false,
+      "requires": "stop_normal",
+      "cue_ar": "اركب حافلة 7، السائق ينزل المنحدر",
+      "cue_blind_ar": "رفيق بيقول لك رقم الحافلة لما توقف. باب الدخول قدامك"
+    },
+    {
+      "id": "e15",
+      "from": "KAFD-E1",
+      "to": "BUS-T",
+      "mode": "walk",
+      "min": 4,
+      "step_free": false,
+      "tactile": false,
+      "requires": "stop_moved",
+      "cue_ar": "امش للموقف المؤقت، فيه رصيف بدون منحدر",
+      "cue_blind_ar": "امشي 70 خطوة، انتبهي لحافة الرصيف"
+    },
+    {
+      "id": "e16",
+      "from": "KAFD-E3",
+      "to": "BUS-T",
+      "mode": "walk",
+      "min": 9,
+      "step_free": true,
+      "tactile": true,
+      "requires": "stop_moved",
+      "cue_ar": "الممر الأطول للموقف المؤقت، كله منحدرات",
+      "cue_blind_ar": "امشي مع المسار الحسي 150 خطوة، بننبهك عند كل منعطف"
+    },
+    {
+      "id": "e17",
+      "from": "BUS-T",
+      "to": "DEST",
+      "mode": "bus",
+      "line": "حافلة 7 (توضيحية)",
+      "min": 12,
+      "step_free": true,
+      "tactile": false,
+      "requires": "stop_moved",
+      "cue_ar": "اركب حافلة 7 من الموقف المؤقت",
+      "cue_blind_ar": "رفيق بيقول لك رقم الحافلة لما توقف"
+    },
+    {
+      "id": "e18",
+      "from": "KAFD-E3",
+      "to": "DEST",
+      "mode": "on_demand",
+      "service": "on_demand_bus",
+      "min": 16,
+      "step_free": true,
+      "tactile": false,
+      "cue_ar": "الحافلة تحت الطلب تنتظرك عند المخرج 3",
+      "cue_blind_ar": "السائق يعرف إنك جاية ويناديك عند المخرج 3"
+    }
+  ]
+}

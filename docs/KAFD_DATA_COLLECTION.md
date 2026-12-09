@@ -62,6 +62,6 @@
 - الفراغ بين القطار والرصيف: صغير / متوسط / كبير
 - ملاحظات: ______
 
-> الصيغة نفسها تتحول مباشرة لملفات `data/demo/` (`stations.json` · `elevators.json` · `wayfinding.json`).
+> الصيغة نفسها تتحول مباشرة لملفات `data/demo/` (`stations.json` · `elevators.json` · `network.json`).
 
 </div>

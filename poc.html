@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رفيق: كيف يشتغل الحل</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Readex+Pro:wght@600;700&display=swap">
+<style>
+/* نفس هوية رفيق: كحلي، رملي، ضباب. الصفحة تعرض الطبقات الأربع جنب جوال الراكب */
+:root{color-scheme:light;--navy:#22324A;--navy2:#3F5574;--sand:#D6C6A9;--gold:#7A5C2E;--bg:#EFF0EA;--card:#fff;--line:#DDE3EA;--ink:#1B2433;--mut:#4F5B6B;--warn:#9A4A0B;--warnbg:#FBEBD9;--ok:#2F6B4F;--okbg:#E2EFE8;--sky:#DCE8F1;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+button,input{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2,h3{font-family:"Readex Pro",Tahoma,sans-serif;line-height:1.2}
+.top{background:var(--navy);color:#fff;padding:16px max(3vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{margin:0;font-size:clamp(20px,2.6vw,28px)}
+.top p{margin:2px 0 0;color:#C9D3E0;font-size:14px}
+.top a{color:#fff;border:1px solid #6C80A0;border-radius:999px;padding:6px 14px;font-size:14px;text-decoration:none}
+.top .tag{margin-inline-start:auto;background:var(--sand);color:var(--navy);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
+.stages{display:flex;gap:6px;justify-content:center;padding:12px 16px 0;flex-wrap:wrap}
+.stg{padding:6px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--mut);font-size:14px}
+.stg.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.stg.hit{background:var(--warnbg);color:var(--warn);border-color:#EBC9A5;font-weight:700}
+.grid{display:grid;grid-template-columns:300px 380px 1fr;gap:20px;padding:16px max(3vw,16px) 32px;max-width:1600px;margin:0 auto;align-items:start}
+@media (max-width:1180px){.grid{grid-template-columns:1fr 380px}.panel{grid-column:1/-1}}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+/* presenter */
+.panel{background:var(--navy);color:#fff;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.panel h2{margin:0;font-size:18px}
+.panel .hint{margin:0;color:#C9D3E0;font-size:13px}
+.grp{background:#2A3A55;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.grp b{font-size:14px}.grp small{color:#C9D3E0;font-size:12px}
+.pbtn{min-height:42px;border-radius:12px;border:0;background:var(--sand);color:var(--navy);font-weight:700;font-size:14px;padding:4px 12px}
+.pbtn.alt{background:transparent;color:#fff;border:1px solid #5A6E8C;font-weight:600}
+.pbtn.sel{outline:3px solid #fff;outline-offset:1px}
+.pbtn:disabled{opacity:.4;cursor:not-allowed}
+.prow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.prow .pbtn{font-size:13px;padding:4px 6px}
+/* phone */
+.dev{background:var(--navy);border-radius:36px;padding:10px;box-shadow:0 10px 24px rgba(31,45,69,.18);position:sticky;top:12px}
+.scr{background:#F7F8FA;border-radius:28px;height:700px;display:flex;flex-direction:column;overflow:hidden}
+.scr.dark{background:#111A29;color:#F1F4F8}
+.sbar{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut);padding:14px 18px 6px}
+.dark .sbar{color:#AEBACB}
+.sbar b{color:var(--navy);font-size:16px}.dark .sbar b{color:var(--sand)}
+.feed{flex:1;overflow:auto;padding:6px 14px 10px;display:flex;flex-direction:column;gap:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.card h4{margin:0;font-size:16px;line-height:1.4}
+.card p{margin:0;font-size:14px;color:var(--mut)}
+.card.warn{background:var(--warnbg);border-color:#EBC9A5}
+.card.ok{background:var(--okbg);border-color:#BFD9CB}
+.card.focus{border:2px solid var(--navy)}
+.dark .card{background:#1C2840;border-color:#33425E;color:#F1F4F8}.dark .card p{color:#C3CDDA}
+.dark .card.warn{background:#3A2A17;border-color:#7A5C2E}.dark .card.ok{background:#17352A;border-color:#2F6B4F}
+.dark .card.focus{border-color:var(--sand)}
+.big{font-size:24px;font-weight:700;line-height:1.45}
+.bubble{align-self:flex-start;max-width:92%;background:var(--sky);color:var(--navy);border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:14px}
+.bubble.me{align-self:flex-end;background:var(--navy);color:#fff;border-radius:16px 16px 4px 16px}
+.dark .bubble{background:#2A3A55;color:#F1F4F8}.dark .bubble.me{background:var(--sand);color:var(--navy)}
+.leg{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:6px 0;border-bottom:1px solid #EEF1F4}
+.leg:last-child{border-bottom:0}.dark .leg{border-color:#33425E}
+.leg .m{flex:none;width:30px;height:30px;border-radius:10px;background:var(--sky);display:grid;place-items:center;font-size:15px}
+.dark .leg .m{background:#2A3A55}
+.leg.done{opacity:.45}.leg.cur{font-weight:700}
+.leg .t{margin-inline-start:auto;color:var(--mut);white-space:nowrap}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.b{min-height:44px;border-radius:12px;border:1px solid #C9D1DB;background:#fff;color:var(--ink);font-size:14px;padding:6px 10px}
+.b.pri{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.b.full{grid-column:1/-1}
+.dark .b{background:#1C2840;color:#F1F4F8;border-color:#44557A}.dark .b.pri{background:var(--sand);color:var(--navy);border-color:var(--sand)}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:right;min-height:44px;border-radius:12px;border:1px solid #C9D1DB;background:#fff;padding:10px 12px;color:var(--ink);width:100%}
+.opt b{font-size:15px}.opt small{font-size:13px;color:var(--mut)}
+.dark .opt{background:#1C2840;color:#F1F4F8;border-color:#44557A}.dark .opt small{color:#C3CDDA}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 14px 0;scrollbar-width:none}
+.chip{flex:none;border:1px solid #C9D1DB;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink)}
+.dark .chip{background:#1C2840;color:#F1F4F8;border-color:#44557A}
+.ask{display:flex;gap:8px;padding:10px 14px 14px}
+.ask input{flex:1;min-height:44px;border-radius:999px;border:1px solid #C9D1DB;padding:0 16px;background:#fff;color:var(--ink)}
+.dark .ask input{background:#1C2840;color:#F1F4F8;border-color:#44557A}
+.ask button{min-width:44px;min-height:44px;border-radius:999px;border:0;background:var(--navy);color:#fff;font-weight:700;padding:0 14px}
+.dark .ask button{background:var(--sand);color:var(--navy)}
+.vib{display:inline-flex;gap:4px;align-items:center;font-size:13px;color:var(--gold);font-weight:700}
+/* behind the scenes */
+.bts{display:flex;flex-direction:column;gap:16px}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.box h3{margin:0 0 2px;font-size:16px;color:var(--navy);display:flex;gap:8px;align-items:center}
+.box h3 .n{width:24px;height:24px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px}
+.box .sub{margin:0 0 10px;font-size:13px;color:var(--mut)}
+.assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.as{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px;display:flex;flex-direction:column;gap:2px}
+.as.bad{background:var(--warnbg);border-color:#EBC9A5}.as.flash{animation:fl 1.2s ease-out}
+@keyframes fl{from{box-shadow:0 0 0 4px var(--sand)}to{box-shadow:none}}
+.as b{font-size:14px}
+.pill{display:inline-block;font-size:11px;border-radius:999px;padding:1px 8px;background:var(--sky);color:var(--navy)}
+.pill.bad{background:#F3D2B0;color:#5A3D1E}.pill.ok{background:var(--okbg);color:var(--ok)}
+.kv{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.rt{font-size:13px;display:flex;flex-direction:column;gap:4px}
+.rt .line{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.rt .seg{background:var(--sky);border-radius:8px;padding:2px 8px}
+.rt .seg.x{background:#F3D2B0}
+.alt{border-top:1px dashed var(--line);padding-top:6px;margin-top:4px;color:var(--mut)}
+.trace{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:420px;overflow:auto}
+.trace li{border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;display:flex;flex-direction:column;gap:2px}
+.trace li.new{animation:fl 1.2s ease-out}
+.trace .k{font-weight:700}
+.trace code{font-family:var(--mono);font-size:12px;direction:ltr;text-align:left;color:#3F5574;white-space:pre-wrap;word-break:break-word}
+.trace li.priv{background:#F4F0E6;border-color:var(--sand)}
+.trace li.nlu{background:#EEF4F9}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}}
+.mt{background:var(--bg);border-radius:12px;padding:8px 10px}
+.mt b{display:block;font-family:"Readex Pro",Tahoma,sans-serif;font-size:22px;color:var(--navy)}
+.mt span{font-size:12px;color:var(--mut)}
+.note{font-size:12px;color:var(--mut);margin:8px 0 0}
+.err{max-width:700px;margin:40px auto;background:#fff;border-radius:16px;padding:24px;border:2px solid var(--warn)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>رفيق: كيف يشتغل الحل</h1>
+    <p>ملف احتياج · بيانات إتاحة بمصادرها · محرك مسارات ثابت · وكيل ذكي يستدعي أدوات · وكيل خصوصية</p>
+  </div>
+  <span class="tag">بيانات توضيحية: المركز المالي (أيقونية) والربيع (عادية)</span>
+  <a href="index.html">مشهد الهيئة</a>
+  <a href="app.html">رحلة نورة الكاملة</a>
+</header>
+<div class="stages" id="stages" aria-label="مرحلة الرحلة"></div>
+<div id="root"></div>
+<div class="sr" aria-live="assertive" id="live"></div>
+
+<script>
+{
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const D={};
+
+/* ============ 1. ملف الاحتياج (بيانات الراكب، مو بيانات الهيئة) ============ */
+const PROFILES={
+  wheel:{name:'أحمد',fem:false,need:'كرسي كهربائي',mode:'visual',stepFree:true,avoidStairs:true,tactilePref:false,
+    rules:['بدون درج ولا سلالم متحركة','يتجنب أي مصعد عليه بلاغ','يفضّل الأقل مشي']},
+  blind:{name:'نورة',fem:true,need:'كفيفة',mode:'voice',stepFree:false,avoidStairs:false,tactilePref:true,
+    rules:['التعليمات بالصوت فقط','يفضّل المسار الحسي','الدرج مقبول، السلم المتحرك أقل']},
+  deaf:{name:'خالد',fem:false,need:'أصم',mode:'text',stepFree:false,avoidStairs:false,tactilePref:false,
+    rules:['نص كبير مع اهتزاز','بدون مكالمات صوتية','الأسرع']}
+};
+const G=(m,f)=>PROFILES[S.profile].fem?f:m;
+const ICON={walk:'🚶',elevator:'🛗',stairs:'🪜',escalator:'↗️',train:'🚆',bus:'🚌',on_demand:'🚐'};
+const MODE_AR={walk:'مشي',elevator:'مصعد',stairs:'درج',escalator:'سلم متحرك',train:'قطار',bus:'حافلة',on_demand:'حافلة تحت الطلب'};
+
+/* ============ الحالة ============ */
+let S;
+function fresh(profile){
+  const assets={};
+  for(const a of D.elevators.assets) assets[a.id]={...a,status:{...a.status}};
+  return {profile,stage:'before',assets,stopMoved:false,route:null,i:0,alts:[],pending:null,choices:null,
+    msgs:[],trace:[],unknown:0,reportedByRider:[],afterQ:null,done:false,
+    m:{caught:0,replanMs:null,external:0,consents:0,companion:true},flash:{},planInfo:null,sound:profile==='blind'};
+}
+
+/* ============ 2. طبقة البيانات: حالة المصاعد من ثلاث مصادر ============ */
+const policy=()=>D.elevators._meta.status_policy;
+function setStatus(id,state,source){
+  const p=policy()[source],now=new Date();
+  S.assets[id].status={state,source,confidence:state==='in_service'&&source==='rider'?0.6:p.confidence,
+    reported_at:now.toISOString(),expires_at:p.ttl_hours?new Date(+now+p.ttl_hours*36e5).toISOString():null};
+  S.flash[id]=true;
+}
+const isDown=id=>{const st=S.assets[id]?.status;return st&&st.state!=='in_service'&&st.confidence>=0.5};
+
+/* ============ 3. محرك المسارات الثابت (Dijkstra) — الذكاء الاصطناعي ما يرسم المسار ============ */
+const nodeName=id=>D.network.nodes.find(n=>n.id===id)?.name_ar||id;
+function usable(e,P,banned){
+  if(banned&&banned.has(e.id))return false;
+  if(e.requires==='stop_normal'&&S.stopMoved)return false;
+  if(e.requires==='stop_moved'&&!S.stopMoved)return false;
+  if(e.asset_id&&isDown(e.asset_id))return false;
+  if(P.stepFree&&!e.step_free)return false;
+  if(P.avoidStairs&&e.mode==='stairs')return false;
+  return true;
+}
+function cost(e,P){
+  let c=e.min;
+  if(e.mode==='on_demand')c+=12;               // خدمة خارجية: بديل، مو الأصل
+  if(P.tactilePref&&!e.tactile&&e.mode==='walk')c+=4;
+  if(P.tactilePref&&e.mode==='escalator')c+=7;
+  if(P.tactilePref&&e.mode==='stairs')c+=1;
+  return c;
+}
+function dijkstra(from,P,banned){
+  const dist={[from]:0},prev={},seen=new Set();
+  while(true){
+    let u=null;for(const k in dist)if(!seen.has(k)&&(u===null||dist[k]<dist[u]))u=k;
+    if(u===null)return null;
+    if(u===D.network.trip.destination)break;
+    seen.add(u);
+    for(const e of D.network.edges)if(e.from===u&&usable(e,P,banned)){
+      const d=dist[u]+cost(e,P);if(dist[e.to]===undefined||d<dist[e.to]){dist[e.to]=d;prev[e.to]=e}
+    }
+  }
+  const path=[];let n=D.network.trip.destination;while(n!==from){const e=prev[n];path.unshift(e);n=e.from}
+  return path;
+}
+const mins=p=>p.reduce((s,e)=>s+e.min,0);
+function plan(from,profileKey,keep=[]){
+  const P=PROFILES[profileKey],t0=performance.now();
+  const best=dijkstra(from,P);
+  const alts=[];
+  if(best){
+    const sig=p=>p.map(e=>e.id).join();const seen=new Set([sig(best)]);
+    for(const e of best){ if(e.mode==='train'||e.mode==='bus')continue;
+      const p=dijkstra(from,P,new Set([e.id]));if(p&&!seen.has(sig(p))){seen.add(sig(p));alts.push(p)} }
+    alts.sort((a,b)=>a.reduce((s,e)=>s+cost(e,P),0)-b.reduce((s,e)=>s+cost(e,P),0));
+  }
+  const ms=performance.now()-t0;
+  return {best:best?keep.concat(best):null,alts:alts.slice(0,2).map(a=>keep.concat(a)),ms,from};
+}
+
+/* ============ 4. الأدوات اللي يستدعيها الوكيل ============ */
+const EXTERNAL={report_issue:1,request_staff:1,book_on_demand:1,call_customer_service:1};
+function tr(kind,title,body){S.trace.unshift({kind,title,body,at:clock(),fresh:true})}
+const clock=()=>new Date().toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const TOOLS={
+  get_profile:()=>({need:PROFILES[S.profile].need,rules:PROFILES[S.profile].rules}),
+  get_asset_status:({asset_id})=>{const a=S.assets[asset_id];return {asset_id,location:a.location_ar,state:a.status.state,source:a.status.source,confidence:a.status.confidence}},
+  plan_route:({from})=>{const r=plan(from,S.profile,keepPrefix(from));S.planInfo=r;S.m.replanMs=r.ms;
+    return r.best?{total_min:mins(r.best),legs:r.best.map(e=>e.id),alternatives:r.alts.length,compute_ms:+r.ms.toFixed(2)}:{error:'no_route'}},
+  report_issue:({asset_id,issue})=>({queued_to:'station_staff_queue',asset_id,issue,ticket:'R-'+(100+Math.floor(Math.random()*900))}),
+  request_staff:({station_id,meeting_point,need})=>({request_no:48,station_id,meeting_point,need,eta_min:3}),
+  book_on_demand:({from,to})=>({provider:'darb_deeplink (محاكاة)',from,to,pickup_min:6}),
+  call_customer_service:()=>({number:D.services.services.find(s=>s.id==='customer_service').number,channel:PROFILES[S.profile].mode==='text'?'chat':'phone'}),
+  notify_rider:({text,mode})=>({delivered:true,mode})
+};
+function tool(name,args){
+  tr('tool','🔧 '+name,JSON.stringify(args));
+  const r=TOOLS[name](args);
+  tr('res','↩︎ النتيجة',JSON.stringify(r));
+  return r;
+}
+/* وكيل الخصوصية: أي أداة خارجية تمر من هنا، وما تتنفّذ إلا بموافقة */
+function external(name,args,shareAr,then){
+  S.m.consents++;
+  tr('priv','🛡️ وكيل الخصوصية: أوقف '+name+' لين يوافق الراكب','يُرسل: '+shareAr.join('، ')+'\nلا يُرسل: الاسم، الجوال، الهوية');
+  S.pending={name,args,shareAr,then};
+}
+function consent(yes){
+  const p=S.pending;S.pending=null;if(!p)return;
+  if(!yes){tr('priv','🛡️ الراكب رفض، ما طلع شي','');bot('تمام، ما أرسلت شي.');return}
+  tr('priv','🛡️ موافقة. الحقول المرسلة فقط: '+Object.keys(p.args).join(', '),'');
+  S.m.external++;const r=tool(p.name,p.args);p.then&&p.then(r);
+}
+
+/* ============ مساعدات الرحلة ============ */
+const cur=()=>S.route&&S.route[S.i];
+const moving=()=>{const e=cur();return e&&(e.mode==='train'||e.mode==='bus'||e.mode==='on_demand')};
+const here=()=>{if(!S.route)return D.network.trip.origin;if(S.i>=S.route.length)return D.network.trip.destination;return moving()?S.route[S.i].to:S.route[S.i].from};
+function keepPrefix(from){ if(!S.route)return []; // نحافظ على المقطع الجاري إذا الراكب في القطار أو الحافلة
+  return moving()&&S.route[S.i].to===from?S.route.slice(S.i,S.i+1):[] }
+function applyRoute(p){
+  if(!S.route){S.route=p;S.i=0;return}
+  S.route=S.route.slice(0,S.i).concat(p);
+}
+const remaining=()=>S.route?S.route.slice(S.i):[];
+function eta(){const [h,m]=D.network.trip.depart.split(':').map(Number);const t=h*60+m+mins(S.route||[]);return `${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`}
+function cueFor(e){
+  const P=PROFILES[S.profile];
+  if(P.mode==='voice')return e.cue_blind_ar||e.cue_ar;
+  let s=e.cue_ar;
+  if(S.profile==='wheel'&&e.mode==='elevator'){const a=S.assets[e.asset_id];s+=` · يكفي الكرسي، سعته ${a.capacity_persons} ${a.capacity_persons<=10?'أشخاص':'شخص'}`}
+  return s;
+}
+
+/* ============ الإخراج حسب طريقة تواصل الراكب ============ */
+function speak(t){if(!S.sound)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const HAP={alert:[200],near:[150,100,150],arrive:[800]};
+function buzz(k){try{navigator.vibrate&&navigator.vibrate(HAP[k])}catch(e){}}
+function bot(text,opt={}){
+  const P=PROFILES[S.profile];
+  S.msgs.push({who:'bot',text,hap:opt.hap||null});
+  tool('notify_rider',{text:text.slice(0,40)+(text.length>40?'…':''),mode:P.mode});
+  if(P.mode==='voice')speak(text);
+  if(opt.hap&&P.mode!=='visual')buzz(opt.hap);
+  $('live').textContent=text;
+}
+function me(text){S.msgs.push({who:'me',text})}
+
+/* ============ 5. الوكيل: يفهم، يقرر، يستدعي الأدوات ============ */
+// في الديمو: فهم لغة محلي بقواعد بسيطة. في الإنتاج: نموذج لغوي يستدعي نفس الأدوات بالضبط.
+const norm=t=>t.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ً-ْ]/g,'').trim();
+const has=(t,...w)=>w.some(x=>t.includes(norm(x)));
+function nlu(raw){
+  const t=norm(raw);
+  if(S.pending){if(has(t,'نعم','ايه','اي','موافق','ارسل','اكيد','طيب'))return 'yes';if(has(t,'لا','لأ','الغ','بلاش'))return 'no'}
+  if(S.afterQ){if(has(t,'نعم','ايه','اشتغل','شغال'))return 'after_yes';if(has(t,'لا','معطل','خربان'))return 'after_no';if(has(t,'ما ادري','مدري'))return 'after_idk'}
+  if(has(t,'خربان','معطل','عطلان','خراب','واقف','ما يشتغل'))return 'report_broken';
+  if(has(t,'ضعت','ضايع','وين انا','تهت'))return 'lost';
+  if(has(t,'ساعد','مساعده','موظف','احد يساعد'))return 'help';
+  if(has(t,'19933','خدمه العملاء','اتصل'))return 'cs';
+  if(has(t,'درب','تحت الطلب'))return 'on_demand';
+  if(has(t,'شغال؟','حاله','المصاعد'))return 'status';
+  if(has(t,'بعده','التالي','كمل','وصلت','تمام'))return 'next';
+  if(has(t,'عيد','كرر'))return 'repeat';
+  if(has(t,'ابي اروح','خطط','وصلني','الدوام','العمل','رحله'))return 'plan';
+  return 'unknown';
+}
+function agent(raw,fromUser=true){
+  if(fromUser)me(raw);
+  const intent=nlu(raw);
+  tr('nlu','🧠 فهم الطلب','"'+raw+'" → '+intent);
+  ({
+    yes:()=>consent(true),no:()=>consent(false),
+    after_yes:()=>afterAnswer('yes'),after_no:()=>afterAnswer('no'),after_idk:()=>afterAnswer('idk'),
+    plan:()=>doPlan(),next:()=>advance(),repeat:()=>{const e=cur();e?bot(cueFor(e)):bot('وصلت.')},
+    report_broken:()=>riderReportsBroken(),
+    lost:()=>{const e=cur();bot(`${G('أنت','أنتِ')} الحين عند: ${nodeName(here())}. ${e?cueFor(e):''} وإذا ${G('تبي','تبين')}، أطلب لك موظف المحطة.`)},
+    help:()=>offerHelp(),cs:()=>callCS(),on_demand:()=>bookOnDemand(),
+    status:()=>{const ids=remaining().filter(e=>e.asset_id).map(e=>e.asset_id);
+      if(!ids.length){bot('ما باقي مصاعد في طريقك.');return}
+      const r=ids.map(id=>tool('get_asset_status',{asset_id:id}));
+      bot(r.map(x=>`مصعد ${x.location}: ${x.state==='in_service'?'شغّال':'معطّل'}`).join(' · '))},
+    unknown:()=>{S.unknown++;if(S.unknown>=2){S.unknown=0;bot(`ما فهمت عليك مرتين. ${G('تبي','تبين')} أطلب لك موظف المحطة؟`);offerHelp(true)}else bot('ما فهمت، '+G('عيدها','عيديها')+' بكلمات ثانية؟ مثلًا: «وش بعده»، «المصعد خربان»، «ساعدني».')}
+  })[intent]();
+  render();
+}
+
+/* --- قبل الرحلة --- */
+function doPlan(){
+  tool('get_profile',{});
+  const r=tool('plan_route',{from:here()});
+  if(r.error){bot('ما لقيت طريق يناسبك بالخدمات العامة. أحجز لك حافلة تحت الطلب؟');return}
+  applyRoute(S.planInfo.best);S.alts=S.planInfo.alts;
+  const avoided=D.network.edges.filter(e=>e.asset_id&&isDown(e.asset_id)).map(e=>S.assets[e.asset_id].location_ar);
+  const uniq=[...new Set(avoided)];
+  const P=PROFILES[S.profile];
+  bot(`${G('توصل','توصلين')} ${eta()}، ${mins(S.route)} دقيقة. ${uniq.length?`تنبيه: مصعد ${uniq.join(' و')} معطّل، و${P.stepFree?'اخترت لك طريق بدونه':'خططت حوله'}. `:''}نبدأ؟`,{hap:'alert'});
+  S.choices=[{label:'ابدأ الرحلة',act:()=>startTrip()}];
+}
+function startTrip(){S.choices=null;S.stage='during';bot(cueFor(cur()),{hap:'alert'})}
+
+/* --- أثناء الرحلة --- */
+function advance(){
+  if(S.stage==='before'){if(!S.route)doPlan();else startTrip();return}
+  if(S.choices||S.pending){bot(G('اختار','اختاري')+' أول من الخيارات اللي قدامك.');return}
+  if(!S.route||S.i>=S.route.length)return;
+  if(S.stage==='obstacle')S.stage='during';
+  S.i++;
+  if(S.i>=S.route.length){arrive();return}
+  const e=cur(),nxt=S.route[S.i+1];
+  bot(cueFor(e),{hap:nxt?(e.mode==='train'||e.mode==='bus'?'near':'alert'):'near'});
+}
+function arrive(){
+  S.stage='after';buzz('arrive');
+  bot(`${G('وصلت','وصلتي')} الحمد لله على السلامة، بدون ما ${G('تعيد','تعيدين')} التخطيط بنفسك.`,{hap:'arrive'});
+  const q=S.reportedByRider[0]||Object.keys(S.assets).find(id=>isDown(id)&&S.assets[id].status.source!=='rcrc_ops'&&id.startsWith('KAFD'));
+  if(q){S.afterQ=q;bot(`سؤال واحد: مصعد ${S.assets[q].location_ar} رجع يشتغل؟ جوابك يحدّث الحالة للي بعدك.`)}
+}
+function afterAnswer(a){
+  const id=S.afterQ;S.afterQ=null;
+  if(a==='yes'){setStatus(id,'in_service','rider');tr('tool','🔧 update_asset_status',JSON.stringify({asset_id:id,state:'in_service',source:'rider'}));bot('شكرًا، حدّثت الحالة.')}
+  else if(a==='no')bot('تمام، البلاغ يبقى قائم لين يأكده الموظف أو تنتهي صلاحيته.');
+  else bot('تمام، تبقى الحالة على آخر تأكيد.');
+}
+
+/* --- الوكيل يراقب: يلاحظ العائق قبل ما يوصله الراكب --- */
+function monitor(reason,byRider=false){
+  if(!S.route||S.stage==='after')return;
+  const rest=S.route.slice(moving()?S.i+1:S.i);
+  const P=PROFILES[S.profile];
+  const hit=rest.find(e=>!usable(e,P));
+  tr('mon','⏱️ وكيل المتابعة: '+reason,hit?`يأثر على مسارك: ${hit.id} (${MODE_AR[hit.mode]})`:'ما يأثر على باقي مسارك');
+  if(!hit){render();return}
+  if(!byRider)S.m.caught++;S.stage='obstacle';
+  const before=mins(S.route);
+  const r=tool('plan_route',{from:here()});
+  if(r.error){bot('انسد الطريق ولا فيه بديل بالخدمات العامة.',{hap:'alert'});offerHelp(true);render();return}
+  const best=S.planInfo.best,delta=mins(S.route.slice(0,S.i))+mins(best)-before;
+  const big=delta>=5||best.some(e=>e.service);
+  tr('nlu','🧠 قرار',big?`التغيير كبير (+${delta} د): أعرض خيارات وأخلي الراكب يختار`:`تغيير بسيط (+${delta} د): أعدّل المسار وأبلّغه`);
+  const why=reason;
+  if(!big){
+    applyRoute(best);S.alts=S.planInfo.alts;S.stage='during';
+    bot(byRider?`تمام، غيّرت طريقك (+${delta} د). ${cueFor(cur())}`:`${G('انتبه','انتبهي')}: ${why}. عرفت قبل ما ${G('توصل','توصلين')} له وغيّرت طريقك (+${delta} د). ${cueFor(cur())}`,{hap:'alert'});
+  }else{
+    bot(`${G('انتبه','انتبهي')}: ${why}. عندي خيارات:`,{hap:'alert'});
+    const opts=[best,...S.planInfo.alts].slice(0,2);
+    S.choices=opts.map(p=>{const ext=p.find(e=>e.service);
+      return {label:ext?`${MODE_AR[ext.mode]} عبر درب`:describe(p),sub:`${mins(S.route.slice(0,S.i))+mins(p)-before>=0?'+':''}${mins(S.route.slice(0,S.i))+mins(p)-before} د`,
+        act:()=>{S.choices=null;if(ext){bookOnDemand(p)}else{applyRoute(p);S.stage='during';bot('تمام. '+cueFor(cur()),{hap:'alert'})}}}});
+    S.choices.push({label:'أبي أحد يساعدني',sub:'موظف المحطة يقابلك على الطريق الأنسب',act:()=>{S.choices=null;applyRoute(best);S.stage='during';requestStaff()}});
+  }
+  render();
+}
+function describe(p){const w=p.find(e=>e.mode==='walk'&&e.requires);return w?w.cue_ar:p.map(e=>MODE_AR[e.mode]).join(' ← ')}
+
+/* --- الراكب يقول: المصعد خربان --- */
+function riderReportsBroken(){
+  const e=remaining().find(x=>x.mode==='elevator');
+  if(!e){bot('ما في مصعد قدامك في المسار. وين بالضبط؟');return}
+  const st=tool('get_asset_status',{asset_id:e.asset_id});
+  if(st.state!=='in_service'){bot('معروف عندي، ومسارك أصلًا يتفاداه.');return}
+  setStatus(e.asset_id,'out_of_service','rider');S.reportedByRider.push(e.asset_id);
+  tr('tool','🔧 update_asset_status',JSON.stringify({asset_id:e.asset_id,state:'out_of_service',source:'rider',confidence:0.6}));
+  monitor('بلاغ الراكب: مصعد '+S.assets[e.asset_id].location_ar+' معطّل',true);
+  external('report_issue',{asset_id:e.asset_id,issue:'out_of_service'},['رقم المصعد','نوع العطل','وقت المرور'],
+    r=>bot(`وصل البلاغ للمحطة، رقمه ${r.ticket}. أول ما يأكده الموظف ننبّه اللي بعدك.`));
+  bot(`${G('تبي','تبين')} نأكد للمحطة إن المصعد معطّل؟ ما نرسل اسمك.`);
+}
+
+/* --- سلّم المساعدة: يغيّر الطريق ← موظف المحطة ← 19933 ← درب --- */
+function offerHelp(skipText){
+  if(!skipText)bot('أقدر أساعدك كذا:');
+  S.choices=[
+    {label:'موظف المحطة يقابلك',sub:'نرسل نوع المساعدة ومكان اللقاء بس',act:()=>{S.choices=null;requestStaff()}},
+    {label:'خدمة العملاء 19933',sub:PROFILES[S.profile].mode==='text'?'محادثة نصية':'مكالمة',act:()=>{S.choices=null;callCS()}},
+    {label:'حافلة تحت الطلب عبر درب',sub:'من أقرب مخرج',act:()=>{S.choices=null;bookOnDemand()}}
+  ];
+}
+function requestStaff(){
+  const node=here(),st=D.stations.stations.find(s=>s.id===(D.network.nodes.find(n=>n.id===node)?.station_id))||D.stations.stations[0];
+  const nextLift=remaining().find(e=>e.mode==='elevator');
+  const point=nextLift?S.assets[nextLift.asset_id].location_ar:nodeName(node);
+  external('request_staff',{station_id:st.id,meeting_point:point,need:PROFILES[S.profile].need},['نوع المساعدة','مكان اللقاء','رقم طلب مؤقت'],
+    r=>bot(`طلبك رقم ${r.request_no} وصل. الموظف يقابلك عند ${r.meeting_point} خلال ${r.eta_min} دقايق. ${G('خلك','خليك')} مكانك.`,{hap:'alert'}));
+  bot(`أرسل للموظف: ${PROFILES[S.profile].need} · يقابلك عند ${point}. ${G('موافق','موافقة')}؟`);
+}
+function callCS(){
+  external('call_customer_service',{reason:'assistance'},['سبب التواصل'],r=>bot(`فتحت لك ${r.channel==='chat'?'محادثة مع':'اتصال على'} ${r.number}.`));
+  bot('أفتح لك خدمة العملاء 19933؟');
+}
+function bookOnDemand(p){
+  const from=D.network.edges.find(e=>e.mode==='on_demand').from;
+  external('book_on_demand',{from:nodeName(from),to:nodeName('DEST')},['مكان الركوب','الوجهة','يحتاج منحدر'],r=>{
+    if(p)applyRoute(p);else{
+      const noBus=new Set(D.network.edges.filter(e=>e.mode==='bus').map(e=>e.id));
+      const q=dijkstra(here(),PROFILES[S.profile],noBus);
+      if(q)applyRoute(keepPrefix(here()).concat(q));
+    }
+    S.stage='during';bot(`حجزت لك عبر درب، تنتظرك بعد ${r.pickup_min} دقايق عند المخرج 3. ${cueFor(cur())}`,{hap:'alert'})});
+  bot('أحجز لك حافلة تحت الطلب عبر درب؟ نرسل مكان الركوب والوجهة بس.');
+}
+
+/* ============ لوحة المقدّم: أحداث تشغيلية ============ */
+const riderOnly=()=>Object.keys(S.assets).find(id=>isDown(id)&&S.assets[id].status.source==='rider');
+let liftSrc='rcrc_ops';
+const EV={
+  liftDown(){setStatus('KAFD-L1','out_of_service',liftSrc);
+    tr('data','📡 حدث بيانات',`KAFD-L1 → out_of_service · source=${liftSrc} · confidence=${policy()[liftSrc].confidence}`);
+    monitor(`${policy()[liftSrc].label_ar}: مصعد المخرج 1 في المركز المالي معطّل`)},
+  staffConfirm(){const id=riderOnly();if(!id)return;setStatus(id,'out_of_service','staff');
+    tr('data','📡 الموظف أكّد',`${id} → source=staff · confidence=0.9`);render()},
+  stopMoved(){S.stopMoved=true;tr('data','📡 حدث بيانات','BUS-A → inactive · BUS-T active (موقف مؤقت)');monitor('الحافلات: موقف المخرج 1 انتقل مؤقتًا')}
+};
+
+/* ============ الرسم ============ */
+function renderStages(){
+  const st=[['before','قبل الرحلة'],['during','أثناء الرحلة'],['obstacle','عند العائق'],['after','بعد الرحلة']];
+  $('stages').innerHTML=st.map(([k,l])=>`<span class="stg ${S.stage===k?(k==='obstacle'?'hit':'on'):''}">${l}</span>`).join('');
+}
+function phone(){
+  const P=PROFILES[S.profile],dark=P.mode==='voice';
+  let h=`<div class="dev"><div class="scr ${dark?'dark':''}"><div class="sbar"><span>${P.name} · ${P.need}${S.route?` · توصل ${eta()}`:''}</span><b>رفيق</b></div><div class="feed" id="feed">`;
+  if(dark)h+=`<div class="card"><p>🔊 وضع الصوت: الشاشة للعرض فقط، ${P.name} تسمع كل شي. ${S.sound?'':'(الصوت مقفل)'}</p></div>`;
+  if(S.route){
+    h+=`<div class="card"><h4>${S.stage==='after'?'رحلتك':'مسارك'} · ${mins(S.route)} د</h4>${S.route.map((e,k)=>
+      `<div class="leg ${k<S.i?'done':k===S.i&&S.stage!=='before'?'cur':''}"><span class="m" aria-hidden="true">${ICON[e.mode]}</span><span>${esc(e.line||MODE_AR[e.mode])}<br><small style="color:inherit;opacity:.8">${esc(nodeName(e.to))}</small></span><span class="t">${e.min} د</span></div>`).join('')}</div>`;
+  }
+  for(const m of S.msgs.slice(-6)){
+    if(m.who==='me')h+=`<div class="bubble me">${esc(m.text)}</div>`;
+    else h+=`<div class="bubble ${P.mode!=='visual'?'big':''}" style="${P.mode!=='visual'?'font-size:19px':''}">${esc(m.text)}${m.hap&&P.mode==='text'?`<br><span class="vib">📳 ${m.hap==='near'?'اهتزازتين':m.hap==='arrive'?'اهتزازة طويلة':'اهتزازة'}</span>`:''}</div>`;
+  }
+  if(S.pending)h+=`<div class="card focus"><h4>🛡️ قبل ما نرسل</h4><p>يوصل: ${esc(S.pending.shareAr.join('، '))}</p><p>ما يوصل: اسمك، جوالك، هويتك</p><div class="btns"><button class="b" data-a="no">لا</button><button class="b pri" data-a="yes">موافق، أرسل</button></div></div>`;
+  if(S.choices)h+=S.choices.map((c,k)=>`<button class="opt" data-c="${k}"><b>${esc(c.label)}</b>${c.sub?`<small>${esc(c.sub)}</small>`:''}</button>`).join('');
+  if(S.afterQ)h+=`<div class="btns"><button class="b" data-a="after_no">لا</button><button class="b pri" data-a="after_yes">إيه، اشتغل</button><button class="b full" data-a="after_idk">ما أدري</button></div>`;
+  if(S.stage==='after'&&!S.afterQ)h+=`<div class="card ok"><h4>${G('وصلت','وصلتي')} ${S.m.companion?'بدون مرافق':''}</h4><p>${S.m.caught} عائق اكتشفه رفيق قبل ما توصله</p></div>`;
+  h+=`</div>`;
+  const chips=S.stage==='before'?['ابي اروح الدوام','المصاعد شغالة؟']:S.stage==='after'?[]:['وش بعده','المصعد خربان','ضعت','ساعدني','عيد'];
+  h+=`<div class="chips">${chips.map(c=>`<button class="chip" data-say="${esc(c)}">${esc(c)}</button>`).join('')}</div>`;
+  h+=`<form class="ask" id="ask"><input id="q" placeholder="${dark?'اضغط مطوّل وتكلّم، أو اكتب':'اكتب لرفيق'}" aria-label="كلّم رفيق" autocomplete="off"><button type="button" id="mic" aria-label="كلّم رفيق بالصوت">🎙️</button><button aria-label="أرسل">←</button></form>`;
+  return h+`</div></div>`;
+}
+function routeHtml(p,cls=''){return `<div class="line">${p.map(e=>`<span class="seg ${cls}" title="${e.id}">${ICON[e.mode]} ${esc(e.asset_id?S.assets[e.asset_id].location_ar:(e.line||MODE_AR[e.mode]))}</span>`).join('<span>←</span>')}</div>`}
+function bts(){
+  const P=PROFILES[S.profile];
+  const src=k=>policy()[k].label_ar;
+  let h=`<div class="bts">`;
+  h+=`<section class="box"><h3><span class="n">1</span>ملف الاحتياج</h3><p class="sub">نسأل وش يحتاج، مو وش إعاقته. هذا يتحول لقيود على المحرك.</p><div class="kv">${P.rules.map(r=>`<span class="pill">${esc(r)}</span>`).join('')}</div></section>`;
+  h+=`<section class="box"><h3><span class="n">2</span>بيانات الإتاحة</h3><p class="sub">من <code>data/demo/</code> بنفس الشكل اللي نبي نستلم فيه بيانات الهيئة. كل حالة معها مصدرها وثقتها وصلاحيتها.</p><div class="assets">`;
+  for(const id in S.assets){const a=S.assets[id],st=a.status,bad=st.state!=='in_service';
+    h+=`<div class="as ${bad?'bad':''} ${S.flash[id]?'flash':''}"><b>${a.kind==='elevator'?'🛗':'↗️'} ${esc(a.location_ar)}</b><span>${a.station_id==='STN-KAFD'?'المركز المالي':'الربيع'} · سعة ${a.capacity_persons??'—'}</span><span><span class="pill ${bad?'bad':'ok'}">${bad?'معطّل':'شغّال'}</span> <span class="pill">${esc(!bad&&st.source==='rider'?'آخر راكب قال إنه شغّال':src(st.source))}</span> <span class="pill">ثقة ${Math.round(st.confidence*100)}%</span></span></div>`}
+  h+=`<div class="as ${S.stopMoved?'bad':''}"><b>🚌 موقف حافلة 7</b><span>${S.stopMoved?'انتقل مؤقتًا للموقف المؤقت':'في مكانه عند المخرج 1'}</span></div></div></section>`;
+  const pi=S.planInfo;
+  h+=`<section class="box"><h3><span class="n">3</span>محرك المسارات الثابت</h3><p class="sub">خوارزمية Dijkstra على الرسم المبسّط بقيود ملف الاحتياج. الذكاء الاصطناعي ما يخترع مسار، يطلبه من هنا ويشرحه.</p><div class="rt">`;
+  if(S.route){h+=`<b>المسار الحالي · ${mins(S.route)} د${pi?` · انحسب في ${pi.ms.toFixed(2)} ms`:''}</b>${routeHtml(S.route)}`;
+    if(S.alts&&S.alts.length)h+=S.alts.map((a,k)=>`<div class="alt">بديل ${k+1} · ${mins(a)} د${routeHtml(a)}</div>`).join('');
+    const blocked=D.network.edges.filter(e=>!usable(e,P)).map(e=>`${ICON[e.mode]} ${e.asset_id?S.assets[e.asset_id].location_ar:MODE_AR[e.mode]+' → '+nodeName(e.to)}`);
+    h+=`<div class="alt">ممنوع لهذا الراكب الحين: ${blocked.length?esc(blocked.join(' · ')):'—'}</div>`;
+  }else h+=`<span>قل لرفيق وين تبي تروح، أو اضغط «ابدأ».</span>`;
+  h+=`</div></section>`;
+  h+=`<section class="box"><h3><span class="n">4</span>الوكيل: يفهم، يقرر، يستدعي أداة</h3><p class="sub">كل خطوة مسجّلة. الأدوات الخارجية تمر على وكيل الخصوصية أول.</p><ol class="trace">${S.trace.slice(0,40).map(t=>`<li class="${t.kind==='priv'?'priv':t.kind==='nlu'?'nlu':''} ${t.fresh?'new':''}"><span class="k">${esc(t.title)} <small style="font-weight:400;color:var(--mut)">${t.at}</small></span>${t.body?`<code>${esc(t.body)}</code>`:''}</li>`).join('')||'<li>لسه ما صار شي.</li>'}</ol>
+  <p class="note">في هذا الديمو فهم الكلام بقواعد بسيطة داخل الصفحة. في الإنتاج نموذج لغوي على الخادم يستدعي نفس الأدوات بنفس الأسماء، ومفتاحه ما ينشحن داخل التطبيق.</p></section>`;
+  h+=`<section class="box"><h3><span class="n">5</span>قياس الأثر</h3><div class="metrics">
+    <div class="mt"><b>${S.m.companion?'بدون':'مع'}</b><span>مرافق</span></div>
+    <div class="mt"><b>${S.m.caught}</b><span>عائق اكتُشف قبل الوصول له</span></div>
+    <div class="mt"><b>${S.m.replanMs==null?'—':S.m.replanMs.toFixed(1)+' ms'}</b><span>زمن إعادة التخطيط</span></div>
+    <div class="mt"><b>${S.m.external}/${S.m.consents}</b><span>طلبات خارجية / مرات طلب الموافقة</span></div></div></section>`;
+  return h+`</div>`;
+}
+function panel(){
+  const pb=(id,l,cls='')=>`<button class="pbtn ${cls}" id="${id}">${l}</button>`;
+  return `<aside class="panel" aria-label="لوحة المقدّم"><h2>لوحة المقدّم</h2><p class="hint">نفس الرحلة، ثلاثة ركاب. الحكم يرمي العوائق، ورفيق يتصرّف.</p>
+  <div class="grp"><b>١. اختر الراكب</b><div class="prow">${Object.entries(PROFILES).map(([k,p])=>`<button class="pbtn ${S.profile===k?'sel':'alt'}" data-p="${k}">${p.name}<br><small style="color:inherit">${p.need}</small></button>`).join('')}</div>
+  <small>الرحلة: قرب محطة الربيع ← المسار الأصفر ← المركز المالي ← حافلة ← مقر العمل. مصعد الربيع الشمالي عليه بلاغ من البداية.</small></div>
+  <div class="grp"><b>٢. شغّل الرحلة</b>${pb('pPlan','خطط الرحلة')}${pb('pNext','الراكب تقدّم خطوة','alt')}</div>
+  <div class="grp"><b>٣. عطل مصعد المخرج 1 في المركز المالي</b><small>مصدر الخبر:</small><div class="prow">${[['rcrc_ops','التشغيل'],['staff','الموظف'],['rider','راكب ثاني']].map(([k,l])=>`<button class="pbtn ${liftSrc===k?'sel':'alt'}" data-src="${k}">${l}</button>`).join('')}</div>${pb('pLift','عطّل المصعد')}</div>
+  <div class="grp"><b>٤. موقف الحافلة ينتقل مؤقتًا</b><small>سيناريو الهيئة: تغيّر نقطة الانتقال</small>${pb('pStop','انقل الموقف')}</div>
+  <div class="grp"><b>٥. الموظف يؤكد بلاغ الراكب</b><small>الثقة ترتفع من 60% إلى 90%</small>${pb('pStaff','أكّد العطل','alt')}</div>
+  <button class="pbtn alt" id="pSound">${S.sound?'🔊 الصوت شغّال':'🔇 الصوت مقفل'}</button>
+  <button class="pbtn alt" id="pReset">ابدأ من جديد</button></aside>`;
+}
+function render(){
+  renderStages();
+  $('root').innerHTML=`<main class="grid">${panel()}${phone()}${bts()}</main>`;
+  const f=$('feed');if(f)f.scrollTop=f.scrollHeight;
+  S.trace.forEach(t=>t.fresh=false);S.flash={};
+  $('pNext').disabled=!S.route||S.stage==='after';
+  $('pPlan').disabled=!!S.route;
+  $('pLift').disabled=S.assets['KAFD-L1'].status.state!=='in_service'||S.stage==='after';
+  $('pStop').disabled=S.stopMoved||S.stage==='after';
+  $('pStaff').disabled=!riderOnly();
+}
+
+/* ============ الأحداث ============ */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t||!S)return;
+  if(t.dataset.p){try{speechSynthesis.cancel()}catch(_){};S=fresh(t.dataset.p);greet();render();return}
+  if(t.dataset.src){liftSrc=t.dataset.src;render();return}
+  if(t.dataset.say){agent(t.dataset.say);return}
+  if(t.dataset.c!==undefined){const c=S.choices[+t.dataset.c];me(c.label);c.act();render();return}
+  if(t.dataset.a){const map={yes:'نعم',no:'لا',after_yes:'إيه، اشتغل',after_no:'لا',after_idk:'ما أدري'};agent(map[t.dataset.a]);return}
+  const id=t.id;
+  if(id==='pPlan')agent('ابي اروح الدوام');
+  else if(id==='pNext')agent('وش بعده');
+  else if(id==='pLift'){EV.liftDown();render()}
+  else if(id==='pStop'){EV.stopMoved();render()}
+  else if(id==='pStaff')EV.staffConfirm();
+  else if(id==='pSound'){S.sound=!S.sound;if(!S.sound)try{speechSynthesis.cancel()}catch(_){};render()}
+  else if(id==='pReset'){try{speechSynthesis.cancel()}catch(_){};S=fresh(S.profile);greet();render()}
+  else if(id==='mic')listen();
+});
+document.addEventListener('submit',e=>{e.preventDefault();const v=$('q').value.trim();if(v)agent(v)});
+function listen(){
+  const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!R||location.protocol==='file:'){bot('المايك يحتاج رابط https. اكتب أو استخدم الأزرار.');render();return}
+  const r=new R();r.lang='ar-SA';r.onresult=ev=>agent(ev.results[0][0].transcript);r.onerror=()=>{};r.start();
+}
+function greet(){
+  const P=PROFILES[S.profile];
+  bot(`هلا ${P.name}. ملفك: ${P.rules.join('، ')}. وين ${G('تبي','تبين')} تروح؟`);
+  S.trace=[];tr('data','📦 تحميل البيانات','stations, elevators, network, services ← data/demo/ (DEMO)');
+}
+
+/* ============ تحميل البيانات ============ */
+(async()=>{
+  try{
+    for(const f of ['stations','elevators','network','services'])D[f]=await (await fetch(`data/demo/${f}.json`,{cache:'no-store'})).json();
+  }catch(err){
+    $('root').innerHTML=`<div class="err"><h2>ما قدرنا نقرأ البيانات</h2><p>الصفحة تقرأ ملفات <code>data/demo/*.json</code>، والمتصفح يمنع هذا لو فتحت الملف مباشرة. افتحها من الرابط أونلاين، أو شغّل <code>python3 -m http.server 8000</code> وافتح <code>http://localhost:8000/poc.html</code>.</p></div>`;return;
+  }
+  S=fresh('wheel');greet();render();
+})();
+}
+</script>
+</body>
+</html>

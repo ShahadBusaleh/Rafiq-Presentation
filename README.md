@@ -13,6 +13,8 @@
 
 <p align="center">
   <a href="https://shahadbusaleh.github.io/Rafiq-Presentation/"><b>جرّب النموذج</b></a> ·
+  <a href="https://shahadbusaleh.github.io/Rafiq-Presentation/poc.html"><b>كيف يشتغل الحل</b></a> ·
+  <a href="docs/STRATEGY.md"><b>الاستراتيجية</b></a> ·
   <a href="rafiq_demo_90s.mp4"><b>شاهد الديمو (90 ثانية)</b></a> ·
   <a href="RAFIQ_deck_lite%20%282%29.pptx"><b>العرض التقديمي</b></a>
 </p>
@@ -162,7 +164,7 @@ flowchart RL
 ---
 
 ## ▶️ جرّب رفيق
-مشهد الهيئة في [`index.html`](index.html)، ورحلة نورة الكاملة في [`app.html`](app.html). ما يحتاج تثبيت ولا خادم.
+مشهد الهيئة في [`index.html`](index.html)، ورحلة نورة الكاملة في [`app.html`](app.html)، و**كيف يشتغل الحل** في [`poc.html`](poc.html): نفس رحلة الهيئة (قطار ثم حافلة) لثلاثة ركاب، مع محرك مسارات حقيقي على `data/demo/`، وسجل كل أداة يستدعيها الوكيل، ووكيل الخصوصية. طريقة العرض في [`docs/STRATEGY.md`](docs/STRATEGY.md#7-كيف-تعرض-الديمو-3-دقايق). ما يحتاج تثبيت، بس `poc.html` يقرأ ملفات البيانات فيحتاج رابط أونلاين أو خادم محلي.
 
 **أونلاين:** [https://shahadbusaleh.github.io/Rafiq-Presentation/](https://shahadbusaleh.github.io/Rafiq-Presentation/) من الجوال أو الكمبيوتر.
 
@@ -219,10 +221,13 @@ python3 -m http.server 8000
 .
 ├── index.html               # مشهد الهيئة: أحمد ونورة والموظف ولوحة الحكم (الصفحة الأولى)
 ├── app.html                 # تطبيق رفيق: رحلة نورة الكاملة بالصوت
+├── poc.html                 # كيف يشتغل الحل: محرك مسارات + وكيل بأدوات + خصوصية، على data/demo
 ├── README.md
 ├── docs/
-│   └── RCRC_INTEGRATION_PLAN.md # خطة التكامل مع الهيئة وقائمة البيانات المطلوبة
-├── data/demo/               # بيانات توضيحية: المحطات، المصاعد، الإرشاد، المساعدة
+│   ├── STRATEGY.md          # كيف نحل التحدي، وطريقة عرض الديمو
+│   ├── RCRC_INTEGRATION_PLAN.md # خطة التكامل مع الهيئة وقائمة البيانات المطلوبة
+│   └── KAFD_DATA_COLLECTION.md  # جمع بيانات المركز المالي عن بعد + قائمة المسح
+├── data/demo/               # بيانات توضيحية: المحطات، المصاعد، شبكة المسارات المبسّطة، المساعدة
 ├── cover.jpg                # الغلاف
 ├── rafiq_demo_90s.mp4       # فيديو الديمو بصوت رفيق
 └── RAFIQ_deck_lite (2).pptx # العرض التقديمي
