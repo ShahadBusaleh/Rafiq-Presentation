@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رفيق: ديمو إثبات المفهوم</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Readex+Pro:wght@600;700&display=swap">
+<style>
+/* VOICE: هادئ وواضح، نفس هوية عرض رفيق
+   IDEA: منصة عرض فيها ثلاث جوالات وراء لوحة تحكم المقدّم، مثل غرفة تشغيل صغيرة
+   PICTURE: الجوالات الثلاثة نفسها، تتغير مع كل ضغطة
+   COLOUR and TYPE: ألوان نموذج رفيق نفسه: كحلي #22324A و#3F5574، رملي #D6C6A9، ضباب #DCE8F1؛ IBM Plex Sans Arabic وReadex Pro
+   LAYOUT: شريط عنوان كحلي، لوحة المقدّم يمين، الجوالات يسار، والسجل تحتها */
+:root{color-scheme:light;--navy:#22324A;--navy2:#3F5574;--sand:#D6C6A9;--sand2:#EFE6D3;--gold:#7A5C2E;--bg:#EFF0EA;--card:#FFFFFF;--line:#DDE3EA;--ink:#1B2433;--mut:#4F5B6B;--warn:#9A4A0B;--warnbg:#FBEBD9;--ok:#2F6B4F;--okbg:#E2EFE8;--sky:#DCE8F1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--navy);color:#fff;padding:18px max(4vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top img{width:48px;height:48px;border-radius:12px}
+.top h1{margin:0;font-family:"Readex Pro",Tahoma,sans-serif;font-size:clamp(22px,3vw,30px);line-height:1.15}
+.top p{margin:2px 0 0;color:#C9D3E0;font-size:15px}
+.top .back{color:#fff;border:1px solid #6C80A0;border-radius:999px;padding:6px 14px;font-size:14px;text-decoration:none}
+.top .tag{margin-inline-start:auto;background:var(--sand);color:var(--navy);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
+</style>
+<header class="top">
+  <img id="logo" alt="شعار رفيق">
+  <div>
+    <h1>رفيق: ديمو إثبات المفهوم</h1>
+    <p>سيناريو الهيئة: رحلة بالقطار ثم الحافلة، يتعطل فيها مصعد ويتغيّر موقف الحافلة</p>
+  </div>
+  <span class="tag">بيانات توضيحية لمحطتين</span>
+  <a class="back" href="app.html">رحلة نورة الكاملة</a>
+</header>
+
+<style>
+.wrap{display:flex;flex-wrap:wrap;gap:24px;padding:24px max(4vw,16px);align-items:flex-start;max-width:1500px;margin:0 auto}
+.panel{flex:1 1 300px;max-width:380px;background:var(--navy);color:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.panel h2{margin:0;font-size:20px}
+.panel .hint{margin:0;color:#C9D3E0;font-size:14px}
+.step{display:flex;flex-direction:column;gap:8px;background:#2A3A55;border-radius:14px;padding:14px}
+.step b{font-size:15px}
+.step small{color:#C9D3E0;font-size:13px}
+.pbtn{min-height:46px;border-radius:12px;border:0;background:var(--sand);color:var(--navy);font-weight:700;font-size:15px;padding:0 14px}
+.pbtn.alt{background:transparent;color:#fff;border:1px solid #5A6E8C}
+.pbtn:disabled{opacity:.45;cursor:not-allowed}
+.ladder{background:#2A3A55;border-radius:14px;padding:14px;font-size:14px;color:#DCE4EE}
+.ladder ol{margin:6px 0 0;padding-inline-start:20px}
+</style>
+<main class="wrap">
+  <aside class="panel" aria-label="لوحة المقدّم">
+    <h2>لوحة المقدّم</h2>
+    <p class="hint">يضغطها الحكم بنفسه. كل ضغطة تحاكي حدثًا تشغيليًا، والجوالات تتغير تلقائيًا.</p>
+    <div class="step"><b>١. عطل في مصعد المخرج ١</b><small>محطة التحويل للحافلة</small>
+      <button class="pbtn" id="bDiscover">أحمد يكتشف العطل ويبلّغ</button>
+      <button class="pbtn alt" id="bOps">أو: بيانات التشغيل تعلن العطل</button></div>
+    <div class="step"><b>٢. موقف الحافلة ينتقل مؤقتًا</b><small>رفيق يفحص محطة التحويل مرة ثانية قبل وصول أحمد</small>
+      <button class="pbtn" id="bStop">انقل الموقف</button></div>
+    <div class="step"><b>٣. نهاية الرحلة</b><small>سؤال بضغطة واحدة يحدّث حالة البلاغ</small>
+      <button class="pbtn" id="bEnd">أنهِ رحلة أحمد</button></div>
+    <button class="pbtn alt" id="bReset">ابدأ من جديد</button>
+    <div class="ladder"><b>مصدر حالة المصعد، بالترتيب:</b>
+      <ol><li>بيانات التشغيل من الهيئة</li><li>تأكيد موظف المحطة</li><li>بلاغ الراكب، وله مدة صلاحية</li></ol></div>
+  </aside>
+
+<style>
+.phones{flex:999 1 640px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.ph{display:flex;flex-direction:column;gap:8px}
+.ph>h3{margin:0;font-size:16px;color:var(--navy);display:flex;align-items:center;gap:8px}
+.ph>h3 span{font-weight:400;color:var(--mut);font-size:14px}
+.dev{background:var(--navy);border-radius:34px;padding:10px;box-shadow:0 10px 24px rgba(31,45,69,.18)}
+.scr{background:#F7F8FA;border-radius:26px;min-height:560px;padding:18px 14px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.scr.dark{background:#111A29;color:#F1F4F8}
+.bar{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut)}
+.dark .bar{color:#AEBACB}
+.bar b{color:var(--navy);font-size:16px}.dark .bar b{color:var(--sand)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.card h4{margin:0;font-size:16px;line-height:1.4}
+.card p{margin:0;font-size:14px;color:var(--mut);line-height:1.5}
+.card.warn{background:var(--warnbg);border-color:#EBC9A5}.card.warn h4{color:#3D2A17}.card.warn p{color:#5A3D1E}
+.card.ok{background:var(--okbg);border-color:#BFD9CB}
+.card.focus{border:2px solid var(--navy)}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:7px 0;border-bottom:1px solid #EEF1F4}
+.row:last-child{border-bottom:0}
+.row span:last-child{font-weight:700;text-align:left}
+.st-ok{color:var(--ok)}.st-bad{color:var(--warn)}
+.src{align-self:flex-start;font-size:12px;background:var(--sky);color:var(--navy);border-radius:999px;padding:2px 10px}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.b{min-height:44px;border-radius:12px;border:1px solid #C9D1DB;background:#fff;color:var(--ink);font-size:14px;padding:6px 10px}
+.b.pri{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.b.full{grid-column:1/-1}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:right;min-height:44px;border-radius:12px;border:1px solid #C9D1DB;background:#fff;padding:10px 12px;color:var(--ink)}
+.opt b{font-size:15px}.opt small{font-size:13px;color:var(--mut)}
+.say{font-size:22px;line-height:1.5;font-weight:700}
+.dark .card{background:#1C2840;border-color:#33425E;color:#F1F4F8}.dark .card p{color:#C3CDDA}
+.dark .b{background:#1C2840;color:#F1F4F8;border-color:#44557A}
+.wave{display:flex;align-items:center;gap:8px;color:var(--sand);font-size:14px}
+.empty{color:var(--mut);font-size:14px;text-align:center;margin:auto 0}
+.dark .empty{color:#8D9AAD}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.new{animation:pop .35s ease-out}
+</style>
+  <section class="phones" aria-label="الجوالات">
+    <div class="ph"><h3>أحمد <span>كرسي كهربائي</span></h3><div class="dev"><div class="scr" id="sA" aria-live="polite"></div></div></div>
+    <div class="ph"><h3>نورة <span>كفيفة، رحلتها بعد ساعة</span></h3><div class="dev"><div class="scr dark" id="sN" aria-live="polite"></div></div></div>
+    <div class="ph"><h3>موظف المحطة <span>محطة التحويل</span></h3><div class="dev"><div class="scr" id="sS" aria-live="polite"></div></div></div>
+  </section>
+</main>
+
+<style>
+.log{max-width:1500px;margin:0 auto;padding:0 max(4vw,16px) 40px}
+.log h2{font-size:20px;color:var(--navy);margin:0 0 10px}
+.log ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.log li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;gap:12px;flex-wrap:wrap;font-size:15px}
+.log li time{color:var(--gold);font-weight:700;white-space:nowrap}
+.log .note{color:var(--mut);font-size:14px;margin:10px 0 0}
+</style>
+<section class="log" aria-label="سجل رفيق">
+  <h2>وش سوّى رفيق</h2>
+  <ol id="log"></ol>
+  <p class="note">كل بلاغ وطلب مساعدة ما يطلع إلا بموافقة الراكب، ويوصل بدون اسمه. محرك المسارات ثابت، والذكاء الاصطناعي يفهم الطلب ويختار البديل.</p>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+$('logo').src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAQKklEQVR4Xu2deXBU15XGv7f0KnVrAwntILE7QiAWsVgYjAEZMPtmO6YSj5OYOE6RxDFTrsnMJKTyT2pmKnZil/Ek9jhFMSAEWAaM2GSDcISREIuEQBKLAAuBEKCl1/f6valzm2YElkSruwXqln5VXRQU/br7fPeee5Z73+MQGAyn6xpHR0ZECOVlx8NrzlVMSEsbsSh1yJDvmcxmkyAInKqqgfmkxwjP83A4HNKNhvpvq6vOFqvAzhkzn79mjjar+3cX3l6zMrfW36/D+XOBDz7ZOmnZihWTS78pGT905Mg1ZlMEJFkCVBUul4u9gtHwD0NCCIIIXuDBczxEjYiLNTV1oih8pCi4kZ2RvhmAxRdb+iTAa6+vy1n/b79909LWkp2cmpTidCqwWiwhYWxvoEGl1WphDDOg+W4LnLL0peSwl2SmJ/0rAMmba3jolgDvbvx0SGZW1m8Hpw1ZKIraCJcs0xQFx3XrMiEFx/Mw6A2w221QFeXa5brL6/9rw1927tq10erND/XWcuKR0oqVsXHxn+gMeg2NAHIv/fw/NAgFQQDH8aiuOlsYMzB2fdaI5FOPshH/qP/w5ttvJ23bc/C9pNTBm7R6nUaW5X7jdwANSrKNJDmRMXbc3AGxAwrydxXlPsq+Xc6AHV8UDY6Nj89LTEqe0D/qvYdsZTAaYbVabhfk5/3qrZ/9+JPO3t2pAFsLjqQMHTm4KGbAgDRSVlUU779BPwyNRgub1SJ9lr9l3fp1b3wA4DuxeIcuaMOGP6bGJ0dvJ+NLTme/8X2E3JEhLEyzZOVLf/jTB39d0dFlOpoB2vw9B/80ftLk1xVFAb368Q+dXg9VkeobbzctHD80taz91R6YAbSSl1TULsueOu1V8mP9xg8MdpsNPK9J0In6gvff/zS2UwF++c47Q6Kioj6VJFnbH2YGDhrYdrsdZrM5ITJxwPpOBVi09MV/1+n0Yr/xeway6+QpOWvzCvbN8nzCfRf0+s/W5cQNSlgVCrWb3goJoNVpDWnDh7/h+Y73F+HKSw15kdExy202rzLofnxEFEW0tbTaLl6sfmnhc9N3shmwafveSYCa5XLJPl62cyg91+m0MBr07GUw6KDVaPps/YhyqkEJcYboqJgsADybAZdutf4iIiL8P5tuNQfEMLToUAmXLl594QpOV9agtc3KMkRB4JGUEIfxY0chJsoMSZahKMHXK/AHmgV3b9++0ninabY4ZszssLOnT43LmjQlIMbXaERYrHYUl5zE/qJjsFptaGm1QJKoeKeyzzAY9Pj8i8MYFDcAr6yah0FxMeA5Dq4+knNIkoSEpKQUjWiI4qrqGidoddrjgRiDZPy6q9fx3kd5uH69ESpUZliqELavWLtzDJX9Se+ZNX0iXlw+l7mrvhKBabU67NtT8Buu3qJO5FT1m7bWFr9mABmysuoC3v1wC1raLNCIotez1GZ3YFp2Jt788SomSl+IxMgTtDTfvcOfPn40XJYlP40voO7KdbfxW7tnfMKg1+FoyUm899EWaETBa+GCGRpkcYMSovgzZyomUQ/XV0hJi9WBP3+Uh1Ya+RrvR3579Ho9jpVWoOCLwzDotb5+naCCQn4+LX3YItmP7pbA8yj+RznqG26y1d1X2BqhAiVlFWi4eZtFUaEOzQI+NW3oU4ofApDV9n/5TUBsRbOnuvYqjpdXQd9HZgFvjjCbfF30KGo5X3MFFqvNrzXkQVQ03b4Lu90ZwGv2XniecydjviBqBJypqkVrqyVgxtJqRJyuqMGNm0305Xz5WkGFX45W4Hi0tlohSXLABCDf33jrDqw2O9sEFer4/Qt9j586hzJiX91isOGXAJTpCgJluoF1FXqdFgIvsOuHOn4J4JJdSE6MY7WdQI1YWXZh+NAUREdH9ImWqF8CSLILEzJHwWwKC5ixaD1JH5KEGCZA/wzoEhr1UVFmDIqN9ieZvg8Z3GQKQ3zcwIDNqN6OXzOAoHr+mlXz/cqCPVCzYsK4UXh6ciYcDmdvt11A8FsAKiPFxcXguRkTYbPRTmnfvhfNpjCjHrnPTYHD2a0d3kFNAARQWcL04rK5mJY9Flaro9vug4wvOSW8+spCDBuSHLD1JBjwvXrWDpdLYWWJn/9kJThOxbGyCjYzvKmMssMOGg3eeG0FcqaMhdXmCAa7BQy/Z4AH6mQpqop1a1/Ci8tzkT4kEXa7g4WVXUFRz4ihKRibMRxOZ+A3BfR2uNqG5oDHenq9Do2Nt1F6sgqHjpTiWv1N1prsDCo7zJk5Ga++/AJoEQlUThEMBGwGtIdGfkSECS/k5uD1Hy7rYFP2g9B2leKSchwpOcl2TQQ6s+7N9IgABG3spd0RCfEDMSw9+ZHNdsoBNuUV4psTlawg1xcqoUSPCUCwBVYU8fLyXDayu6rtkNFtNjv+9vcCFB4qcX+5PtAV61EBCGp3pqQMwjPTxrMmS1eQSG1WG7ZsL8SHH+9gs4JanqFMj/86tvdHFLFi0XMYPWIInFLXkQ4ZnMLar74+gQ1//G/UXWuAKNBB6dDcLdEjUVBHkAgnzpzHnzduhdMpeeXjKYSl3vCC3BzMypmA6OhItsCHEo9NAEKr1WDP/q/x6eZdXiVpHmx2JzJGpWH6tCzkTB0HDtwjF/Vg4bEKAHBsz8/2z4uwKW8vtFrR65CTZg3tsqZewdIFMzFiWCq7HkVbwZw3PGYBKM/imFvZXlCELTv2MSPS4usN7sPQLiYErScrFs9ipWujUc8ECkYhHrsAHvQ6Hb44cBTbdxWhuaWtW3tJ2aFxhXZaA89MHYcJ40azUga1MZ1ScFVSn5gAhE6rwanKGuQXHMLZc5fYyO5uOZv6BnToIytzJCZPzMCkrKeYW/Lsvu7tPFEBCKqYtrVZ8fGmAhwrO8uMJ3Zzgy7NCOohRJjC2FmD1cvmIn1wEmvu0w6L3nzc9okL4Ml4qfRwtOQ0duwuwtVvb7DZ0d2akHvUK2wvxYj0VCzIfZot1hGmcCZQb1wjeoUAHqgvcP1mE/YeOIovi8vgcEjdClfbQ6OeNg1MzBqN7KynMDV7DNvo5c9G5J6gVwlAkPuhkVx9oQ4Few7j5Jnq+8W57s4IgtYIKo+PHJaKxfNnYOTwwVAVWsR7xy0Yep0ABBmahKDQkvaJUt5wtf4Ga95QMtddPOErCZH5vaFYs3o+IiPM945KPVkheqUAHjynLcmAhYf+gbLyKlSev8ROX3rT7nwYjxBRkWbMmz0Nc57NZoKSsE+KXi1Ae2j03rnbghOnzqPoSCnO1VyCRqPpstPWGdQ6pU0AFLYumv8M0lMTH1kk7CmCRgBPtEQLddOdZly8fA1btu9DfcMttrBStbSrtmdH0CIfE2PG0gXPsu0wVC5/3JFSUAnggR0Cp96xouD4ibMoLCphhwSpl6DTdi+Zo9K37JLx0opcLJk/g20MeJwiBKUA7XHfqRA4euw0jpdVovRUFYuiunvako7KrlwyGysWzmK7/R4XQS+AByrw0WGR6otXsXvvYVRUXXTf6fbeLRO8we5wssbRqiWz4ZTIHXnzLv8IGQHcawSFryLsNgc7OpW38yALXz1dua4WZVl25waSU8b3Vz+PpS88C8VFpW4FoFcPEVICeKD1wX0jVR7/m78PpSfPou5qAzsQ/jAWu4wYsw4jUigvADQ89RhcWLZkDhLiYqBwWnCGGHY/bKiBv1ltSArQHnJNtDFs87ZCHCutvN8EonWCStrLpicjJS4MY4dGQSPy988kOJxO0PFdXmcCbxwILjwevDEWUAIrQsgLQFDoarHZ2YHybZ8dRHOrDRnpkVgwOQEZaVEsL3BKnbgZNvJlQNRDCE+EMDDjnksKzALRJwTw5BCUJ9Rdu4HCz/OxemYKDDoekuylIe+5IN6cCjE2g3XyHrnlzwv6jABuOMB5B/ytcjjsDt/GsCKDjxgMMXZMQBZn75qxoQKVoxvPsft4ejnuvwsvQmm5DKX5Muh6/uL/FYIFToSr6RwU++0AGI6Hq/kSaDb4S98RQJWhOu4ExG+zLfSSFS42C/w749I3BOAFKJYGKPa7ARj999YSxQXV2QpwPjszd3Dg7xQKDniosg1w0eZgH08RPgzHQ3U5oMp2NiN8hfelzRecBCZsfAASlV5+iMrTc7KC06BPGo5OobhffsDfvH69vi8chHDju6v4LiogaN0v34Na8OfPVRYLftzrLThQ2Y7qQAvAafTgNEZ3oc5HeEVVd4b8jZFUFzjjAEBnDkj2yiCbCzqA7/4uDQ+spz191pyrIe+CVBWcPhK8Jswvd3EfGvGiDkJYgl/JmKIq4E0ms+rP7SaDBkWGED0UnJ8+2zP8eV2Ee1b56P/J5qfKyor5Q4cONNXWnL9Az0YMaWgW6CLBhdOo9SNyoe6YoIM4MNMv36/RaqHI0h/4HyyddwE8/z8Goz6k7e8ZuULMaPBhPjZWVIXNIDE2k/UHfB39FA7QczhHZ2TeYpmwIKC++W5z6J/LpVnACxAGZYE3JXavsUIjX9RDjBvLOmSA77NIbwxD3cWLBbV112uZABU1Z7dardZivd4Q+rOARjGvYfV8MS4L4Mn1cu5+r6cBf//Pe/9GD6QIi4UmcRo4akv66Pc9CIKqxsQOKFyQM+YOK+W9tnhxa3n1lcOyLGVzHMeelhrSkIE5AbwpAdrwOCgtV6G0NUAlg7MSs8qqnOyetqIRQmQaOAphWfjp+8gnjGFh+Pbqtcq3fvnT3fT39qmhrupKY53eaIwj/9SnoMYKvRTJXVy75+tZnM9mBxnd/0HJ6m6qKtXWnPvd3Jzs35ON21dDHfX19b+gp130OcjAbORzLLPltOFu18RckfvRK4GAEi/Z5Wqam5P9rud6D1h71uTM/MozJw+EhZse6/7IXgVrvpPBA2N0DzSwrVaLfGjfnuUAWjoUAIBz1KgRb8myVEfPw+0ncFCAU3X6zIdrf/j9Y+2v+h1/kxYXfapo394f2W3WJkoW+vGfcFM4rNa2rybnzPgd3UCmSwGINSsX7d/8909+bbO0SeS3+vGd8PBwOOz2MpfCL483cTcfvlKnK+5vfr3u4907tq2z2Wwt7Hm4oR6a9gDhJhMsFkv5T17+wfMjE823OvqILkOeX/187fvFXx16TZKcDf1rgvdQuGk0GuGw2w4eKN4/f+/evMbO3u1Vi6isqnZ8mCky32gMS6XbU/aVh611FzI8uey21jal+vzZv2hlbsO8edM7NT7hlQDE1j17BioS/89Tcp75kcALJrrPMz1/rB83lOG2NjdTmbm+cE/B6p+++srXVHN7lH28FsDDx5t3zBo7YeJanuPmJSYlGNosNkjOvvHAnY4g10x3aWm8eaP8ev23O+c8PeE/AFgeZXgP3RbAw7bdBxYnJiWP1Wi1/5ScOjjJ4XAwIfrCYk09dDoMSF6gru7SZwkJCQeW5878vLy8vM5bw/stgIft+w8PnzI1J3LXzvxnsyZOejs+PiHKZnU/ujbU0Gg1LEk+faK0xGm3b8jIzLr1L79/53zexo3Nvv7W/wORLRLuLsbPCAAAAABJRU5ErkJggg==';
+const init=()=>({elev:'ok',src:'',ask:false,stop:false,choice:'',help:'',end:false,endAns:'',nouraHeard:false,log:[]});
+let s=init();
+const clock=()=>new Date().toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'});
+const log=t=>{s.log.unshift({t,at:clock()});};
+const srcName={ops:'بيانات التشغيل',staff:'أكّده موظف المحطة',rider:'بلاغ راكب، بانتظار التأكيد'};
+const NOURA_MSG='تنبيه من رفيق: مصعد المخرج واحد في محطة التحويل معطّل. جهّزت لك مصعد المخرج ثلاثة بدله، وبنبّهك قبل ما توصلين.';
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const broken=()=>s.elev==='ops'||s.elev==='staff'||s.elev==='rider';
+const confirmed=()=>s.elev==='ops'||s.elev==='staff';
+
+function ahmed(){
+  let h=`<div class="bar"><span>في القطار · المركز المالي ← محطة التحويل ← حافلة</span><b>رفيق</b></div>`;
+  if(s.end){
+    h+=`<div class="card ok"><h4>وصلت، الحمد لله على السلامة</h4><p>كملت الرحلة بدون ما تعيد التخطيط بنفسك.</p></div>`;
+    if(!s.endAns) h+=`<div class="card focus new"><h4>مصعد المخرج ١ رجع يشتغل؟</h4><p>جوابك يحدّث الحالة للي بعدك.</p><div class="btns"><button class="b" data-a="endNo">لا</button><button class="b pri" data-a="endYes">إيه، اشتغل</button><button class="b full" data-a="endIdk">ما أدري</button></div></div>`;
+    else h+=`<div class="card"><p>${s.endAns}</p></div>`;
+    return h;
+  }
+  h+=`<div class="card"><h4>حالة رحلتك</h4>
+    <div class="row"><span>المركز المالي · مصعد المدخل ٢</span><span class="st-ok">شغّال</span></div>
+    <div class="row"><span>محطة التحويل · مصعد المخرج ١</span><span class="${broken()?'st-bad':'st-ok'}">${broken()?'معطّل':'شغّال'}</span></div>
+    <div class="row"><span>محطة التحويل · مصعد المخرج ٣</span><span class="st-ok">شغّال</span></div>
+    <div class="row"><span>موقف الحافلة عند المخرج ٣</span><span class="${s.stop?'st-bad':'st-ok'}">${s.stop?'انتقل مؤقتًا':'في مكانه'}</span></div>
+    ${broken()?`<span class="src">${srcName[s.elev]}</span>`:''}</div>`;
+  if(s.ask) h+=`<div class="card focus new"><h4>شكل مصعد المخرج ١ معطّل</h4><p>تبي نبلّغ عنه؟ ينبّه الركاب اللي بعدك، وما نرسل اسمك.</p><div class="btns"><button class="b" data-a="repNo">لا</button><button class="b pri" data-a="repYes">إيه، بلّغ</button></div></div>`;
+  else if(broken()&&!s.stop) h+=`<div class="card warn new"><h4>البديل: مصعد المخرج ٣</h4><p>نفس الرصيف، وأقرب لموقف الحافلة. عدّلت مسارك.</p></div>`;
+  if(s.stop&&!s.choice) h+=`<div class="card warn new"><h4>فحصنا محطة التحويل قبل وصولك: موقف الحافلة انتقل مؤقتًا</h4><p>الطريق للموقف الجديد فيه رصيف بدون منحدر. اختر:</p></div>
+    <button class="opt" data-a="cDarb"><b>احجز حافلة تحت الطلب عبر درب</b><small>من المخرج ٣ لوجهتك مباشرة</small></button>
+    <button class="opt" data-a="cLong"><b>طريق أطول، كله منحدرات</b><small>يزيد عليك المشي</small></button>
+    <button class="opt" data-a="cHelp"><b>أبي أحد يساعدني</b><small>نوصّل طلبك لموظف المحطة قبل وصولك</small></button>`;
+  if(s.choice==='help'&&!s.help) h+=`<div class="card focus new"><h4>اللي بيوصل للموظف</h4><p>كرسي كهربائي · يحتاج مساعدة للوصول لموقف الحافلة · مصعد المخرج ٣ · طلب رقم ٤٨</p><p>ما نرسل اسمك ولا جوالك.</p><div class="btns"><button class="b" data-a="helpNo">إلغاء</button><button class="b pri" data-a="helpYes">أوافق، أرسل</button></div></div>`;
+  if(s.help==='sent') h+=`<div class="card new"><h4>وصل طلبك رقم ٤٨ لموظف المحطة</h4><p>ننتظر تأكيده…</p></div>`;
+  if(s.help==='ok') h+=`<div class="card ok new"><h4>الموظف بانتظارك عند مصعد المخرج ٣</h4><p>طلب رقم ٤٨</p></div>`;
+  if(s.choice==='darb') h+=`<div class="card ok new"><h4>طلب الحافلة تحت الطلب جاهز في درب</h4><p>في الديمو: محاكاة بدون حجز فعلي.</p></div>`;
+  if(s.choice==='long') h+=`<div class="card ok new"><h4>مسارك الجديد: الممر الأطول، كله منحدرات</h4><p>بنبّهك عند كل منعطف.</p></div>`;
+  return h;
+}
+function noura(){
+  let h=`<div class="bar"><span>بعد ساعة · نفس محطة التحويل</span><b>رفيق</b></div>`;
+  if(confirmed()){
+    h+=`<div class="wave"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>${s.nouraHeard?'رفيق قال لها بالصوت':'تنبيه صوتي'}</div>
+    <p class="say new">${NOURA_MSG}</p><span class="src">${srcName[s.elev]}</span>
+    <div class="btns"><button class="b full" data-a="replay">عِد التنبيه</button></div>`;
+  } else if(s.elev==='rider'){
+    h+=`<p class="empty">وصل بلاغ راكب، ورفيق ينتظر تأكيد المحطة قبل ما ينبّه نورة.</p>`;
+  } else h+=`<p class="say">رحلتك جاهزة. بنبّهك بالصوت لو تغيّر شي قبل ما تطلعين.</p>`;
+  return h;
+}
+function staff(){
+  let h=`<div class="bar"><span>موظف المحطة</span><b>رفيق</b></div>`,any=false;
+  if(s.elev==='rider'){any=true;h+=`<div class="card focus new"><h4>بلاغ يحتاج تأكيدك</h4><p>راكب بلّغ إن مصعد المخرج ١ معطّل. تأكيدك يوصل للركاب اللي بعده.</p><div class="btns"><button class="b" data-a="stNo">المصعد شغّال</button><button class="b pri" data-a="stYes">أكّد العطل</button></div></div>`;}
+  if(s.help==='sent'){any=true;h+=`<div class="card focus new"><h4>طلب مساعدة رقم ٤٨</h4>
+    <div class="row"><span>الاحتياج</span><span>كرسي كهربائي</span></div>
+    <div class="row"><span>المطلوب</span><span>الوصول لموقف الحافلة</span></div>
+    <div class="row"><span>مكان اللقاء</span><span>مصعد المخرج ٣</span></div>
+    <div class="btns"><button class="b" data-a="hFwd">حوّله لخدمة العملاء</button><button class="b pri" data-a="hOk">استلمت الطلب</button></div></div>`;}
+  if(s.help==='ok'){any=true;h+=`<div class="card ok"><h4>طلب ٤٨: أنت في الطريق لمصعد المخرج ٣</h4></div>`;}
+  if(confirmed()&&s.elev==='staff'){any=true;h+=`<div class="card"><p>أكدت عطل مصعد المخرج ١، ووصل التنبيه للركاب.</p></div>`;}
+  if(!any) h+=`<p class="empty">ما فيه طلبات الحين.</p>`;
+  return h;
+}
+function render(){
+  $('sA').innerHTML=ahmed();$('sN').innerHTML=noura();$('sS').innerHTML=staff();
+  $('log').innerHTML=s.log.length?s.log.map(l=>`<li><time>${l.at}</time><span>${l.t}</span></li>`).join(''):'<li><span>ابدأ من لوحة المقدّم.</span></li>';
+  $('bDiscover').disabled=$('bOps').disabled=s.elev!=='ok'||s.end;
+  $('bStop').disabled=s.stop||s.end;$('bEnd').disabled=s.end;
+}
+const act={
+  discover(){s.ask=true;log('رفيق لاحظ إن أحمد وقف عند مصعد المخرج ١، وسأله إذا يبي يبلّغ.');},
+  ops(){s.elev='ops';log('بيانات التشغيل أعلنت عطل مصعد المخرج ١. رفيق عدّل مسار أحمد للمخرج ٣ ونبّه نورة.');speak(NOURA_MSG);s.nouraHeard=true;},
+  repYes(){s.ask=false;s.elev='rider';log('أحمد وافق. البلاغ راح لموظف المحطة بدون اسمه، ومساره تعدّل للمخرج ٣.');},
+  repNo(){s.ask=false;log('أحمد ما وافق، فما طلع أي بلاغ.');},
+  stYes(){s.elev='staff';log('الموظف أكّد العطل. رفيق نبّه نورة بالصوت قبل ما تطلع من بيتها.');speak(NOURA_MSG);s.nouraHeard=true;},
+  stNo(){s.elev='ok';log('الموظف قال إن المصعد شغّال، فانلغى البلاغ.');},
+  stop(){s.stop=true;log('رفيق فحص محطة التحويل مرة ثانية قبل وصول أحمد: موقف الحافلة انتقل. عرض عليه ثلاثة بدائل.');},
+  cDarb(){s.choice='darb';log('أحمد اختار حافلة تحت الطلب عبر درب.');},
+  cLong(){s.choice='long';log('أحمد اختار الطريق الأطول اللي كله منحدرات.');},
+  cHelp(){s.choice='help';log('أحمد طلب مساعدة. رفيق عرض عليه وش بيوصل للموظف قبل الإرسال.');},
+  helpNo(){s.choice='';log('أحمد ألغى طلب المساعدة.');},
+  helpYes(){s.help='sent';log('أحمد وافق. طلب رقم ٤٨ وصل لموظف المحطة بدون اسمه.');},
+  hOk(){s.help='ok';log('الموظف استلم الطلب، وأحمد يعرف وين بيلقاه.');},
+  hFwd(){s.help='';s.choice='';log('الطلب تحوّل لخدمة العملاء 19933.');},
+  end(){s.end=true;s.ask=false;log('أحمد وصل وجهته بدون ما يعيد التخطيط بنفسه.');},
+  endYes(){s.endAns='شكرًا، حدّثنا الحالة للركاب اللي بعدك.';s.elev='ok';log('أحمد قال إن المصعد رجع يشتغل، فتحدّثت الحالة.');},
+  endNo(){s.endAns='تمام، البلاغ يبقى قائم.';log('أحمد قال إن المصعد للحين معطّل.');},
+  endIdk(){s.endAns='تمام، تبقى الحالة على آخر تأكيد.';log('أحمد ما يدري، فبقيت الحالة على آخر تأكيد.');},
+  replay(){speak(NOURA_MSG);},
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&act[t.dataset.a]){act[t.dataset.a]();render();}});
+$('bDiscover').onclick=()=>{act.discover();render();};
+$('bOps').onclick=()=>{act.ops();render();};
+$('bStop').onclick=()=>{act.stop();render();};
+$('bEnd').onclick=()=>{act.end();render();};
+$('bReset').onclick=()=>{try{speechSynthesis.cancel();}catch(e){}s=init();render();};
+render();
+}
+</script>
+</body>
+</html>
