@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -412,6 +411,8 @@ body{font-family:&quot;IBM Plex Sans Arabic&quot;,Tahoma,sans-serif;color:var(--
 #end .st b{color:var(--ink)!important}
 #again{border-radius:6px!important;border-color:var(--ink)!important;color:var(--ink)!important}
 .fine{left:auto!important;right:40px!important;width:270px;bottom:24px!important;text-align:right!important;line-height:1.6;border-top:1px solid var(--rule);padding-top:8px}
+
+#home{display:none!important}
 </style>
 </head>
 <body>
@@ -693,7 +694,7 @@ function reset(){try{speechSynthesis.cancel()}catch(e){}
   gsap.set('#end',{opacity:0,visibility:'hidden'});gsap.set('#dots i b',{scaleX:0});
   $('sA').innerHTML=S.A0;$('sS').innerHTML=S.S0;$('sN').innerHTML=S.N0;document.querySelectorAll('#loop span').forEach(s=>s.classList.remove('on'));
   cur=-1;playing=null;ui();
-  $('capMain').textContent='رحلة وحدة · ثلاثة أشخاص · ورفيق يربطهم';$('capSay').textContent='اضغطوا «ابدأ» أو مسافة';
+  $('capMain').textContent='رحلة أحمد · وموظف المحطة · ورفيق يربطهم';$('capSay').textContent='اضغطوا «ابدأ» أو مسافة';
   const it=gsap.timeline();
   it.from('.top',{y:-30,opacity:0,duration:.6,ease:'power3.out'})
     .from('#capMain,#capSay',{y:12,opacity:0,duration:.6,stagger:.1},'-=.3')
@@ -751,9 +752,22 @@ $('again').onclick=reset;reset();
       </div>
     </section>
 
+    <!-- 6 next step / ask -->
+    <section class="sl" data-notes="هنا الطلب. وضّحوا إنها تجربة صغيرة ومحدودة، وقرار التوسع بعدها مشترك مع الهيئة.">
+      <div class="kick"><span class="n">٥</span>الخطوة التالية</div>
+      <h2>نبدأ <em>بتجربة صغيرة</em> قبل أي توسّع</h2>
+      <div class="rule"></div>
+      <div class="g3">
+        <div class="phase"><div class="tg">المرحلة ١</div><h3>شراكة بيانات</h3><p>الوصول لبيانات تشغيل المصاعد في المحطات المختارة، بصيغة نتفق عليها مع الجهة المشغّلة.</p><div class="gate">تبدأ باتفاقية مشاركة بيانات</div></div>
+        <div class="phase"><div class="tg">المرحلة ٢</div><h3>تجربة في محطتين</h3><p>محطتان تختارهما الهيئة، مع زيارة ميدانية وتجربة مع مستخدمي الكراسي المتحركة.</p><div class="gate">بعدها قرار مشترك بالتوسع</div></div>
+        <div class="phase"><div class="tg">لاحقًا</div><h3>التكامل مع درب</h3><p>ندرس مع الهيئة إضافة رفيق كطبقة داخل تطبيق درب، بدل تطبيق منفصل.</p><div class="gate">خطوة بعد التجربة</div></div>
+      </div>
+      <div class="ask" style="margin-top:auto"><span class="tg">طلبنا</span><p>محطتان تختارهما الهيئة، وبيانات تشغيل المصاعد فيهما.</p></div>
+    </section>
+
     <!-- 7 team + close -->
     <section class="sl" data-notes="اختموا بالجملة. وبعدها عرّفوا بالفريق.">
-      <div class="kick"><span class="n">٥</span>الفريق والختام</div>
+      <div class="kick"><span class="n">٦</span>الفريق والختام</div>
       <h2>الخدمات موجودة، <em>ورفيق يربطها</em> في رحلة واحدة أكثر سهولة واستقلالية</h2>
       <div class="rule"></div>
       <div class="ppl">
@@ -836,5 +850,3 @@ gsap.fromTo('#train',{x:2300},{x:-700,duration:2.6,ease:'power2.out'});
 </script>
 </body>
 </html>
-
-</body></html>
